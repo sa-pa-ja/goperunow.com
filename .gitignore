@@ -1,0 +1,50 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Webpack cache
+.cache/
+webpack-cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.swp
+*.bak
+*.tmp
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Optional: Exclude asset source maps
+*.map
+
+# Optional: Exclude package-lock if using yarn
+package-lock.json
+
+# Optional: Exclude test snapshots
+__snapshots__/
+

@@ -1,0 +1,48 @@
+{
+  "name": "",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "license": "AGPL-version-3.0",
+  "private": false,
+  "engines": {
+    "node": ">= 14.0.0",
+    "npm": ">= 6.0.0"
+  },
+  "homepage": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "bugs": "",
+  "keywords": [],
+  "author": {
+    "name": "",
+    "email": "",
+    "url": ""
+  },
+  "contributors": [],
+  "scripts": {
+    "dev": "",
+    "test": "",
+    "build": "set NODE_ENV=production && webpack --config webpack.config.cjs",
+    "postbuild": "node minify-html.js",
+    "watch": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --watch",
+    "webpack": "webpack --config webpack.config.cjs",
+    "start": "webpack serve --config webpack.config.cjs",
+    "build:css": "npx tailwindcss -c tailwind.config.js -o ./src/css/output.css --minify"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^13.0.1",
+    "html-minifier-terser": "^7.2.0",
+    "html-webpack-plugin": "^5.6.4",
+    "sitemap-webpack-plugin": "^1.1.1",
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.12",
+    "tailwindcss": "^4.1.12"
+  }
+}
