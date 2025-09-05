@@ -2,7 +2,7 @@
 node_modules/
 
 # Build output
-dist/
+# dist/
 build/
 
 # Webpack cache
@@ -42,8 +42,8 @@ coverage/
 # Optional: Exclude asset source maps
 *.map
 
-# Optional: Exclude package-lock if using yarn
-package-lock.json
+# # Optional: Exclude package-lock if using yarn
+# package-lock.json
 
 # Optional: Exclude test snapshots
 __snapshots__/
