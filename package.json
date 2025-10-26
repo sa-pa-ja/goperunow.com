@@ -1,7 +1,7 @@
 {
-  "name": "",
+  "name": "go-peru-now",
   "version": "1.0.0",
-  "description": "",
+  "description": "Horseback Adventures in Peru",
   "main": "index.js",
   "license": "AGPL-version-3.0",
   "private": false,
@@ -9,40 +9,64 @@
     "node": ">= 14.0.0",
     "npm": ">= 6.0.0"
   },
-  "homepage": "",
+  "homepage": "https://goperunow.com",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/yourusername/go-peru-now"
   },
-  "bugs": "",
-  "keywords": [],
+  "bugs": "https://github.com/yourusername/go-peru-now/issues",
+  "keywords": [
+    "peru",
+    "horseback",
+    "tours",
+    "cusco",
+    "sacred-valley"
+  ],
   "author": {
-    "name": "",
-    "email": "",
-    "url": ""
+    "name": "Go Peru Now",
+    "email": "info@goperunow.com",
+    "url": "https://goperunow.com"
   },
   "contributors": [],
   "scripts": {
-    "dev": "",
-    "test": "",
-    "build": "set NODE_ENV=production && webpack --config webpack.config.cjs",
-    "postbuild": "node minify-html.js",
-    "watch": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --watch",
-    "webpack": "webpack --config webpack.config.cjs",
+    "dev": "webpack serve --config webpack.config.cjs --mode development",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "set NODE_ENV=production&& webpack --config webpack.config.cjs --mode production && node minify-html.js",
+    "build:dev": "webpack --config webpack.config.cjs --mode development",
+    "build:fast": "cross-env NODE_ENV=production webpack --config webpack.config.cjs",
+    "minify": "node minify-html.js",
     "start": "webpack serve --config webpack.config.cjs",
-    "build:css": "npx tailwindcss -c tailwind.config.js -o ./src/css/output.css --minify"
+    "watch": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --watch",
+    "preview": "npm run build && http-server dist -p 8080 -c-1 --cors",
+    "serve": "http-server dist -p 8080 -c-1 --cors",
+    "clean": "rimraf dist",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "k8s:deploy": "./build-deploy.sh",
+    "production": "npm run build && docker-compose -f docker-compose.prod.yml up -d"
   },
   "devDependencies": {
+    "@babel/core": "^7.28.4",
+    "@babel/preset-env": "^7.28.3",
+    "babel-loader": "^10.0.0",
     "copy-webpack-plugin": "^13.0.1",
+    "cross-env": "^7.0.3",
+    "css-minimizer-webpack-plugin": "^7.0.2",
+    "dotenv-webpack": "^8.1.1",
     "html-minifier-terser": "^7.2.0",
     "html-webpack-plugin": "^5.6.4",
+    "http-server": "^14.1.1",
+    "rimraf": "^5.0.5",
     "sitemap-webpack-plugin": "^1.1.1",
-    "webpack": "^5.101.3",
+    "terser-webpack-plugin": "^5.3.14",
+    "webpack": "^5.102.1",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.2"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.1.12",
-    "tailwindcss": "^4.1.12"
+    "@tailwindcss/cli": "^4.1.14",
+    "leaflet": "^1.9.4",
+    "tailwindcss": "^4.1.14"
   }
 }

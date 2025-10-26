@@ -1,132 +1,72 @@
-// import "./css/output.css";
+// ===================================
+// INDEX.JS - IMPORTACIONES CORREGIDAS
+// Archivo: src/index.js
+// ===================================
 
-// partners logo
-import { setPartnerLogo } from "./js/partners";
-document.addEventListener("DOMContentLoaded", () => {
-  setPartnerLogo();
-});
-// footer logo
-import { setupLogo } from "./js/logo";
-document.addEventListener("DOMContentLoaded", () => {
-  setupLogo();
-});
+import "./js/carousel.js";
+import "./js/faq.js";
+import "./js/3-hours.js";
+import "./js/4-hours.js";
+import "./js/apu-katunki.js";
+import "./js/half-day.js";
+import "./js/yuchuy-qosqo.js";
+import "./js/yanaqocha-qeullaqocha.js";
+import "./js/contactMap.js";
 
-// import homeImage
-import { setupWelcome } from "./js/home";
-document.addEventListener("DOMContentLoaded", () => {
-  setupWelcome();
-});
-
-// index.js - Main application entry point
-import { initCarousel } from "./js/carousel";
+// ✅ Importar BookingManager (nuevo sistema)
+import BookingManager from "./js/booking.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Initialize the carousel when the DOM is fully loaded
-  const carousel = initCarousel();
+  console.log("🚀 Go Peru Now - Frontend cargado completamente");
 
-  // Additional application initialization code can go here
-  console.log("Carousel initialized successfully!");
-});
+  // Inicializar timeline de Sacred Valley (yuchuy-qosqo)
+  if (typeof initSacredValleyTimeline !== "undefined") {
+    initSacredValleyTimeline();
+  }
 
-import { initCarousel as initCarouselPhotos } from "./js/carousel-photos";
+  // Manejar formulario de contacto (frontend only)
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Initialize the photo carousel when the DOM is fully loaded
-  const photoCarousel = initCarouselPhotos();
+      const name = this.querySelector('[name="name"]').value.trim();
+      const email = this.querySelector('[name="email"]').value.trim();
+      const message = this.querySelector('[name="message"]').value.trim();
 
-  // Additional application initialization code can go here
-  console.log("Photo carousel initialized successfully!");
-});
+      if (!name || !email || !message) {
+        alert("Por favor, completa todos los campos.");
+        return;
+      }
 
-// about us images
-import { setupAboutUs } from "./js/aboutUs";
-
-document.addEventListener("DOMContentLoaded", () => {
-  setupAboutUs();
-  console.log("About Us images set up successfully!");
-});
-
-// Import your function from faq.js
-import { toggleFaq } from "./js/faq.js";
-
-// Add event listeners after DOM is fully loaded
-document.addEventListener("DOMContentLoaded", function () {
-  // Get all FAQ items
-  const faqItems = document.querySelectorAll(".faq-item");
-
-  // Add click event to each FAQ item
-  faqItems.forEach((item) => {
-    item.addEventListener("click", function () {
-      const faqId = this.getAttribute("data-faq-id");
-      toggleFaq(faqId);
+      alert("¡Gracias por tu mensaje! Te contactaremos pronto.");
+      this.reset();
     });
-  });
+  }
 
-  console.log("FAQ event listeners added successfully!");
-});
+  // ✅ INICIALIZAR BOOKING MANAGER SOLO SI EXISTE EL FORMULARIO
+  const bookingForm = document.getElementById("booking-form");
+  if (bookingForm) {
+    BookingManager.init();
+  }
 
-// Import the timeline functionality
-import { initTimeline } from "./js/3-hours.js";
+  // Footer contact form (frontend only)
+  const footerForm = document.getElementById("footerContactForm");
+  if (footerForm) {
+    footerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-// Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", () => {
-  initTimeline();
+      const email = this.querySelector('[name="email"]').value.trim();
 
-  // Other initialization code can go here
-  console.log("Timeline initialized successfully!");
-});
+      if (!email) {
+        alert("Por favor, ingresa tu email.");
+        return;
+      }
 
-// Import the timeline functionality from 4-hours.js
-import { initFourHoursTimeline } from "./js/4-hours.js";
+      alert("¡Te has suscrito exitosamente!");
+      this.reset();
+    });
+  }
 
-// Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", () => {
-  initTimeline();
-
-  // Other initialization code can go here
-  console.log("4-hour Timeline initialized successfully!");
-});
-
-// Import the timeline functionality from half-day.js
-import { initHalfDayTimeline } from "./js/half-day.js";
-
-// Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", () => {
-  initHalfDayTimeline();
-
-  // Other initialization code can go here
-  console.log("Half-day Timeline initialized successfully!");
-});
-
-// Import the timeline functionality from apu-katunki.js
-import { initApuKatunkiTimeline } from "./js/apu-katunki.js";
-
-// Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", () => {
-  initApuKatunkiTimeline();
-
-  // Other initialization code can go here
-  console.log("Apu Katunki Timeline initialized successfully!");
-});
-
-// Import the timeline functionality from yanaqocha-qeullaqocha.js
-import { initYanaqochaTimeline } from "./js/yanaqocha-qeullaqocha.js";
-
-// Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", () => {
-  initYanaqochaTimeline();
-
-  // Other initialization code can go here
-  console.log("Yanaqocha & Qeullaqocha Timeline initialized successfully!");
-});
-
-// Import the timeline functionality from sacred-valley.js
-import { initSacredValleyTimeline } from "./js/yuchuy-qosqo.js";
-
-// Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", () => {
-  initSacredValleyTimeline();
-
-  // Other initialization code can go here
-  console.log("Sacred Valley Timeline initialized successfully!");
+  console.log("✅ Todas las funcionalidades inicializadas");
 });

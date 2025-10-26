@@ -1,7 +1,15 @@
+// ===================================
+// WEBPACK CONFIG - SOLO FRONTEND
+// Archivo: webpack.config.cjs
+// ===================================
+
 const path = require("path");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const SitemapPlugin = require("sitemap-webpack-plugin").default;
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
+const TerserPlugin = require("terser-webpack-plugin");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const Dotenv = require("dotenv-webpack");
 
 const pages = [
   {
@@ -10,11 +18,9 @@ const pages = [
     title: "Go Peru Now – Horseback Adventures",
     description: "Discover authentic horseback riding tours in Peru.",
     keywords: "horseback, Peru, tours, adventure",
-    // favicon: "./src/assets/gpn-logo/logo-go-peru-now.ico",
     canonical: "https://goperunow.com/",
     og_title: "Go Peru Now – Horseback Adventures",
     og_description: "Experience the Andes on horseback.",
-    // og_image: "assets/gpn-logo/logo-go-peru-now.png",
     twitter_card: "summary_large_image",
     twitter_site: "@goperunow",
     schemaMarkup: `<script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Go Peru Now – Horseback Adventures","description":"Discover authentic horseback riding tours in Peru.","image":"https://goperunow.com/assets/logo-go-peru-now.png"}</script>`,
@@ -269,7 +275,6 @@ const pages = [
 
 // Generate paths for the sitemap from your pages array
 const paths = pages.map((page) => "/" + page.filename);
-
 const isProduction = process.env.NODE_ENV === "production";
 
 module.exports = {
@@ -282,11 +287,6 @@ module.exports = {
   },
   module: {
     rules: [
-      // {
-      //   test: /\.css$/i,
-      //   use: ["style-loader", "css-loader"],
-      // },
-
       {
         test: /\.(png|jpe?g|gif|svg)$/i,
         type: "asset/resource",
@@ -294,16 +294,34 @@ module.exports = {
           filename: "assets/img/[name][ext]",
         },
       },
-      // {
-      //   test: /\.(woff2?|eot|ttf|otf)$/i,
-      //   type: "asset/resource",
-      //   generator: {
-      //     filename: "assets/font/[name][ext]",
-      //   },
-      // },
+    ],
+  },
+  optimization: {
+    minimize: isProduction,
+    minimizer: [
+      new CssMinimizerPlugin({
+        minimizerOptions: {
+          preset: ["default", { discardComments: { removeAll: true } }],
+        },
+      }),
+      new TerserPlugin({
+        terserOptions: {
+          compress: {
+            drop_console: isProduction,
+            drop_debugger: true,
+          },
+          format: {
+            comments: false,
+          },
+        },
+        extractComments: false,
+      }),
     ],
   },
   plugins: [
+    new Dotenv({
+      systemvars: true,
+    }),
     ...pages.map(
       (page) =>
         new HtmlWebpackPlugin({
@@ -311,35 +329,69 @@ module.exports = {
           minify: isProduction
             ? {
                 removeComments: true,
+                removeCommentsFromCDATA: true,
+                removeCDATASectionsFromCDATA: true,
+                processConditionalComments: true,
                 collapseWhitespace: true,
+                conservativeCollapse: false,
+                preserveLineBreaks: false,
+                trimCustomFragments: true,
                 removeRedundantAttributes: true,
-                useShortDoctype: true,
                 removeEmptyAttributes: true,
                 removeStyleLinkTypeAttributes: true,
-                keepClosingSlash: true,
+                removeScriptTypeAttributes: true,
+                collapseBooleanAttributes: true,
+                useShortDoctype: true,
+                removeOptionalTags: false,
+                removeEmptyElements: false,
                 minifyJS: true,
                 minifyCSS: true,
                 minifyURLs: true,
+                quoteCharacter: '"',
+                keepClosingSlash: true,
               }
             : false,
         })
     ),
     new CopyWebpackPlugin({
       patterns: [
-        { from: "src/css/output.css", to: "css/output.css" },
+        {
+          from: "src/css/output.css",
+          to: "css/output.css",
+          transform: isProduction
+            ? (content) => {
+                return content
+                  .toString()
+                  .replace(/\/\*[\s\S]*?\*\//g, "")
+                  .replace(/\s+/g, " ")
+                  .replace(/\s*{\s*/g, "{")
+                  .replace(/\s*}\s*/g, "}")
+                  .replace(/\s*;\s*/g, ";")
+                  .replace(/\s*:\s*/g, ":")
+                  .trim();
+              }
+            : undefined,
+        },
         { from: "src/assets/font", to: "assets/font" },
-        { from: "src/assets/img", to: "assets/img" }, // <-- Add this line for images
+        { from: "src/assets/img", to: "assets/img" },
       ],
     }),
     new SitemapPlugin({ base: "https://goperunow.com", paths }),
   ],
+
+  // ✅ DEVSERVER SIN PROXY - SOLO FRONTEND
   devServer: {
     static: {
       directory: path.resolve(__dirname, "dist"),
     },
     compress: true,
-    port: 3000,
+    // port: 3000,
+    port: "auto",
     open: true,
     hot: true,
+    historyApiFallback: true, // ✅ Para SPA routing
+    // ❌ PROXY REMOVIDO - Sin backend
   },
+
+  devtool: "source-map",
 };

@@ -2,8 +2,13 @@
 @font-face {
   font-family: go-peru-now;
   src: url(../assets/font/goperunow-Regular.ttf) format(truetype);
+  /* src: url(../assets/font/goperunow.woff) format(woff); */
   font-size: 16px;
   color: #2b3a42;
+  font-display: swap;
+  ascent-override: 90%;
+  descent-override: 10%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -25,33 +30,33 @@
 }
 
 .cover {
-  background-image: url(../assets/img/go-peru-now-cusco-tourist-choosing-horse-adventure-start-2025.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/go-peru-now-cusco-tourist-choosing-horse-adventure-start-2025.webp);
 }
 
 .gpn-01 {
-  background-image: url(../assets/img/family-learning-chuspiyoq-history-cultural-tour-go-peru-now.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/family-learning-chuspiyoq-history-cultural-tour-go-peru-now.webp);
 }
 
 .gpn-02 {
-  background-image: url(../assets/img/top-horses-with-couple-horseback-tour-cusco-go-peru-now.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/top-horses-with-couple-horseback-tour-cusco-go-peru-now.webp);
 }
 
 .gpn-03 {
-  background-image: url(../assets/img/lupe-marina-horseback-riding-tambomachay-pucapucara-river-go-peru-now.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/lupe-marina-horseback-riding-tambomachay-pucapucara-river-go-peru-now.webp);
 }
 
 .gpn-04 {
-  background-image: url(../assets/img/go-peru-now-cusco-apu-katunki-horses-pasture-andean-expedition-rest-2025.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/go-peru-now-cusco-apu-katunki-horses-pasture-andean-expedition-rest-2025.webp);
 }
 
 .gpn-05 {
-  background-image: url(../assets/img/go-peru-now-cusco-huayraqpunku-viewpoint-tourist-ancestral-path-to-chuspiyoq-2025.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/go-peru-now-cusco-huayraqpunku-viewpoint-tourist-ancestral-path-to-chuspiyoq-2025.webp);
 }
 
 .gpn-06 {
-  background-image: url(../assets/img/go-peru-now-cusco-huchuy-qosqo-llamas-trail-heritage-2025.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/go-peru-now-cusco-huchuy-qosqo-llamas-trail-heritage-2025.webp);
 }
 
 .gpn-07 {
-  background-image: url(../assets/img/go-peru-now-cusco-horse-huayruro-travel-companion-thanks-2025.jpg);
+  background-image: url(https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192928/assets/go-peru-now-cusco-horse-huayruro-travel-companion-thanks-2025.webp);
 }

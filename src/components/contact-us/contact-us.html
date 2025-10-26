@@ -37,6 +37,10 @@
     <%= htmlWebpackPlugin.options.schemaMarkup %>
     <!-- tailwindcss cli link -->
     <link rel="stylesheet" href="../../css/output.css" />
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   </head>
   <body>
     <!-- beginning of header -->
@@ -185,6 +189,7 @@
                 class="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
+                aria-label="Open mobile menu"
                 onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
               >
                 <svg
@@ -230,7 +235,7 @@
               <button
                 type="button"
                 onclick="document.getElementById('mobile-tours-dropdown').classList.toggle('hidden')"
-                class="block w-full px-3 py-2 text-base font-medium text-left text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
+                class="block w-full px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
               >
                 Our Tours
                 <svg
@@ -341,8 +346,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/huayraqpunku-viewpoint-tourists-horses-nature-experience-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192934/assets/go-peru-now-tour-start-tourist-horses-group-cusco-experience.webp"
                 alt="Luxury Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -356,7 +362,7 @@
                     Experience the pinnacle of luxury and performance
                   </p>
                   <button
-                    class="px-6 py-3 text-lg font-semibold text-white transition-colors bg-blue-600 hover:bg-blue-700"
+                    class="px-6 py-3 text-lg font-semibold text-white transition-colors bg-blue-800 hover:bg-blue-900"
                   >
                     Explore Collection
                   </button>
@@ -371,8 +377,9 @@
           >
             <div class="relative w-full h-full">
               <img
-               src="../../assets/img/huayruro-horse-closeup-eating-morning-routine-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192935/assets/go-peru-now-cusco-apu-katunki-horses-pasture-andean-expedition-rest-2025.webp"
                 alt="Performance Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -401,8 +408,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/huayruro-horse-eating-morning-feed-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192933/assets/go-peru-now-tourist-horse-forest-connection-cusco-andes.webp"
                 alt="Sports Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -433,14 +441,17 @@
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="0"
+            aria-label="Go to slide 1"
           ></button>
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="1"
+            aria-label="Go to slide 2"
           ></button>
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="2"
+            aria-label="Go to slide 3"
           ></button>
         </div>
 
@@ -448,6 +459,7 @@
         <button
           class="absolute z-10 flex items-center justify-center w-12 h-12 text-white transition-all duration-300 transform -translate-y-1/2 left-4 top-1/2 bg-black/30 hover:bg-black/50 focus:outline-none"
           id="prev-btn"
+          aria-label="Previous slide"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -467,6 +479,7 @@
         <button
           class="absolute z-10 flex items-center justify-center w-12 h-12 text-white transition-all duration-300 transform -translate-y-1/2 right-4 top-1/2 bg-black/30 hover:bg-black/50 focus:outline-none"
           id="next-btn"
+          aria-label="Next slide"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -612,7 +625,20 @@
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
               <!-- Contact Form -->
               <div class="p-6 bg-white shadow-lg rounded-xl md:p-8">
-                <form class="space-y-6">
+                <form
+                  id="contactForm"
+                  action="/contact"
+                  method="POST"
+                  class="space-y-6"
+                  novalidate
+                >
+                  <!-- Contenedor de mensajes - cambiar de 'hidden' a 'invisible' -->
+                  <div
+                    id="contact-form-message"
+                    class="invisible p-4 rounded-lg text-center font-semibold transition-all duration-300"
+                    style="display: none"
+                  ></div>
+
                   <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
                       <label
@@ -623,8 +649,11 @@
                       <input
                         type="text"
                         id="first_name"
+                        name="first_name"
                         class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                         required
+                        autocomplete="given-name"
+                        aria-required="true"
                       />
                     </div>
                     <div>
@@ -636,8 +665,11 @@
                       <input
                         type="text"
                         id="last_name"
+                        name="last_name"
                         class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                         required
+                        autocomplete="family-name"
+                        aria-required="true"
                       />
                     </div>
                   </div>
@@ -651,8 +683,11 @@
                     <input
                       type="email"
                       id="email"
+                      name="email"
                       class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       required
+                      autocomplete="email"
+                      aria-required="true"
                     />
                   </div>
 
@@ -665,7 +700,9 @@
                     <input
                       type="tel"
                       id="phone"
+                      name="phone"
                       class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      autocomplete="tel"
                     />
                   </div>
 
@@ -677,8 +714,10 @@
                     >
                     <select
                       id="subject"
+                      name="subject"
                       class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       required
+                      aria-required="true"
                     >
                       <option value="">Select a subject</option>
                       <option value="booking">Booking Inquiry</option>
@@ -699,17 +738,43 @@
                     >
                     <textarea
                       id="message"
+                      name="message"
                       rows="5"
                       class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       required
+                      aria-required="true"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    class="w-full px-6 py-3 font-bold text-white transition-colors duration-300 rounded-lg bg-amber-600 hover:bg-amber-700"
+                    id="contact-submit-btn"
+                    class="w-full px-6 py-3 font-bold text-white transition-colors bg-amber-800 rounded-lg hover:bg-amber-900 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Send Message
+                    <span id="contact-btn-text">Send Message</span>
+                    <span id="contact-btn-loading" style="display: none">
+                      <svg
+                        class="animate-spin -ml-1 mr-2 h-5 w-5 text-white inline"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          class="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          stroke-width="4"
+                        ></circle>
+                        <path
+                          class="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      Sending...
+                    </span>
                   </button>
                 </form>
               </div>
@@ -796,8 +861,7 @@
               ></div>
             </div>
 
-            <div class="overflow-hidden shadow-lg bg-stone-200 rounded-xl h-96">
-              <!-- Embedded Google Map -->
+            <!-- <div class="overflow-hidden shadow-lg bg-stone-200 rounded-xl h-96">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3879.223042423149!2d-71.9770007246873!3d-13.518100586791883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x916e7f8abdd9dd1f%3A0x5fced11b5d89f581!2sPlaza%20de%20Armas%20del%20Cusco!5e0!3m2!1sen!2spe!4v1697224961232!5m2!1sen!2spe"
                 width="100%"
@@ -807,40 +871,88 @@
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
               ></iframe>
+            </div> -->
+
+            <div class="overflow-hidden shadow-lg bg-stone-200 rounded-xl h-96">
+              <div
+                id="map"
+                style="width: 100%; height: 100%; border-radius: 0.75rem"
+              ></div>
             </div>
 
             <div class="grid grid-cols-1 gap-6 mt-8 md:grid-cols-3">
-              <div class="p-4 text-center rounded-lg bg-stone-100">
-                <!-- <i class="mb-2 text-2xl fas fa-subway text-amber-600"></i> -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  class="mb-2 text-2xl bi bi-car-front-fill text-amber-600"
-                  viewBox="0 0 16 16"
+              <div
+                class="p-6 text-center rounded-xl bg-stone-100 shadow-md flex flex-col items-center justify-center gap-2 hover:shadow-lg transition-all duration-300"
+              >
+                <span
+                  class="inline-flex items-center justify-center w-14 h-14 mb-2 rounded-full bg-amber-100"
                 >
-                  <path
-                    d="M2.52 3.515A2.5 2.5 0 0 1 4.82 2h6.362c1 0 1.904.596 2.298 1.515l.792 1.848c.075.175.21.319.38.404.5.25.855.715.965 1.262l.335 1.679q.05.242.049.49v.413c0 .814-.39 1.543-1 1.997V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.338c-1.292.048-2.745.088-4 .088s-2.708-.04-4-.088V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.892c-.61-.454-1-1.183-1-1.997v-.413a2.5 2.5 0 0 1 .049-.49l.335-1.68c.11-.546.465-1.012.964-1.261a.8.8 0 0 0 .381-.404l.792-1.848ZM3 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2m10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2M6 8a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2zM2.906 5.189a.51.51 0 0 0 .497.731c.91-.073 3.35-.17 4.597-.17s3.688.097 4.597.17a.51.51 0 0 0 .497-.731l-.956-1.913A.5.5 0 0 0 11.691 3H4.309a.5.5 0 0 0-.447.276L2.906 5.19Z"
-                  />
-                </svg>
-                <h4 class="font-semibold text-stone-800">Public Transport</h4>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    fill="currentColor"
+                    class="text-amber-600"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M2.52 3.515A2.5 2.5 0 0 1 4.82 2h6.362c1 0 1.904.596 2.298 1.515l.792 1.848c.075.175.21.319.38.404.5.25.855.715.965 1.262l.335 1.679q.05.242.049.49v.413c0 .814-.39 1.543-1 1.997V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.338c-1.292.048-2.745.088-4 .088s-2.708-.04-4-.088V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.892c-.61-.454-1-1.183-1-1.997v-.413a2.5 2.5 0 0 1 .049-.49l.335-1.68c.11-.546.465-1.012.964-1.261a.8.8 0 0 0 .381-.404l.792-1.848ZM3 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2m10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2M6 8a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2zM2.906 5.189a.51.51 0 0 0 .497.731c.91-.073 3.35-.17 4.597-.17s3.688.097 4.597.17a.51.51 0 0 0 .497-.731l-.956-1.913A.5.5 0 0 0 11.691 3H4.309a.5.5 0 0 0-.447.276L2.906 5.19Z"
+                    />
+                  </svg>
+                </span>
+                <h4 class="font-semibold text-stone-800 text-lg">
+                  Public Transport
+                </h4>
                 <p class="text-sm text-stone-600">
                   We're a 10-minute walk from the main bus terminal
                 </p>
               </div>
-              <div class="p-4 text-center rounded-lg bg-stone-100">
-                <!-- <i class="mb-2 text-2xl fas fa-parking text-amber-600"></i> -->
-                <h4 class="font-semibold text-stone-800">Parking</h4>
+              <div
+                class="p-6 text-center rounded-xl bg-stone-100 shadow-md flex flex-col items-center justify-center gap-2 hover:shadow-lg transition-all duration-300"
+              >
+                <span
+                  class="inline-flex items-center justify-center w-14 h-14 mb-2 rounded-full bg-amber-100"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    fill="currentColor"
+                    class="text-amber-600"
+                    viewBox="0 0 640 640"
+                  >
+                    <path
+                      d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96zM288 320L336 320C353.7 320 368 305.7 368 288C368 270.3 353.7 256 336 256L288 256L288 320zM336 384L288 384L288 416C288 433.7 273.7 448 256 448C238.3 448 224 433.7 224 416L224 232C224 209.9 241.9 192 264 192L336 192C389 192 432 235 432 288C432 341 389 384 336 384z"
+                    />
+                  </svg>
+                </span>
+                <h4 class="font-semibold text-stone-800 text-lg">Parking</h4>
                 <p class="text-sm text-stone-600">
                   Secure parking available nearby
                 </p>
               </div>
-              <div class="p-4 text-center rounded-lg bg-stone-100">
-                <i
-                  class="mb-2 text-2xl fas fa-accessible-icon text-amber-600"
-                ></i>
-                <h4 class="font-semibold text-stone-800">Accessibility</h4>
+              <div
+                class="p-6 text-center rounded-xl bg-stone-100 shadow-md flex flex-col items-center justify-center gap-2 hover:shadow-lg transition-all duration-300"
+              >
+                <span
+                  class="inline-flex items-center justify-center w-14 h-14 mb-2 rounded-full bg-amber-100"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    fill="currentColor"
+                    class="text-amber-600"
+                    viewBox="0 0 640 640"
+                  >
+                    <path
+                      d="M519.9 319.8L507 477.1C503.7 517.8 443.1 512.2 446.4 472.2L456.4 349.7L415.3 352C425.4 372.7 431.1 395.9 431.1 420.5C431.1 461.7 415 499.2 388.8 527L349.5 487.7C407.4 424 362.6 320.5 275.5 320.5C249.6 320.5 226 330.4 208.3 346.5L169 307.2C191 286.5 219.1 272.1 250.4 267L325.7 181.3L283.1 156.5L231.5 202.5C201.5 229.3 160.9 184 191 157.1L259 96.4C268.8 87.6 283.1 86.2 294.5 92.8C294.5 92.8 433.8 173.7 434 173.9C450.2 184 454.7 209.9 440.1 226.5L381.7 293L487.8 287.1C506.3 286 521.4 301.5 519.9 319.8zM455 165.8C483.1 165.8 505.9 143 505.9 114.9C505.9 86.8 483.1 64 455 64C426.9 64 404.1 86.8 404.1 114.9C404.1 143 426.9 165.8 455 165.8zM275.6 520.5C195 520.5 148.2 429.9 192.9 364.4L153.2 324.7C132.4 351 120 384.3 120 420.4C120 551.1 270.7 621.8 371.4 542.9L331.7 503.2C315.7 514.1 296.4 520.5 275.6 520.5z"
+                    />
+                  </svg>
+                </span>
+                <h4 class="font-semibold text-stone-800 text-lg">
+                  Accessibility
+                </h4>
                 <p class="text-sm text-stone-600">
                   Our office is wheelchair accessible
                 </p>
@@ -883,39 +995,103 @@
     </main>
     <!-- end of main -->
     <!-- beginning of footer -->
-    <footer class="py-10 text-gray-900 bg-gray-100">
+    <footer class="py-10 text-gray-900 bg-white">
       <div class="px-4 mx-auto max-w-7xl">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <!-- First column: Logo & Description -->
           <div>
-            <img
-              id="gpn"
-              alt="Go Peru Now Logo"
-              class="w-auto mx-auto mb-4 h-28"
-            />
+            <!-- Logo Section -->
+            <a href="/" class="flex items-center mb-4">
+              <span
+                class="text-4xl font-bold text-red-700 font-go-peru-now-italic"
+                >go</span
+              >
+              <span
+                class="text-4xl font-bold text-black font-go-peru-now-italic"
+                >peru</span
+              >
+              <span
+                class="text-4xl font-bold text-red-700 font-go-peru-now-italic"
+                >now</span
+              >
+            </a>
+
+            <!-- Description -->
             <p class="mb-4 text-sm text-justify">
               Discover authentic Andean adventures on horseback with Go Peru
               Now, a Cusco-based travel agency. Our guided rides connect you
               with breathtaking landscapes, ancestral stories, and unforgettable
               experiences—crafted with heart, precision, and cultural depth.
             </p>
-            <div class="flex flex-wrap justify-center gap-2">
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="gw" alt="" class="w-8 h-8 rounded-full" />
+
+            <!-- Partners/Social Section -->
+            <!-- <div class="flex flex-wrap justify-center gap-2">
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner GW"
+              >
+                <img
+                  src="../../assets/img/partners/guruwalk-go-peru-now.png"
+                  loading="lazy"
+                  alt="GW Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="gyg" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner GYG"
+              >
+                <img
+                  src="../../assets/img/partners/getyourguide-go-peru-now.jpg"
+                  loading="lazy"
+                  alt="GYG Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="anb" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner ANB"
+              >
+                <img
+                  src="../../assets/img/partners/airbnb-go-peru-now.png"
+                  loading="lazy"
+                  alt="ANB Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="vi" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner VI"
+              >
+                <img
+                  src="../../assets/img/partners/viator-go-peru-now.png"
+                  loading="lazy"
+                  alt="VI Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="tripaneer" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner Tripaneer"
+              >
+                <img
+                  src="../../assets/img/partners/tripaneer-go-peru-now.png"
+                  loading="lazy"
+                  alt="Tripaneer Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-            </div>
+            </div> -->
           </div>
           <!-- TailwindCSS floating action buttons -->
           <a
@@ -1089,9 +1265,8 @@
                   class="flex items-center text-green-700 hover:underline"
                 >
                   <svg
-                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
-                    class="bi bi-geo-fill me-1"
+                    class="bi bi-geo-fill me-1 w-4 h-4 mr-2 text-green-700"
                     viewBox="0 0 16 16"
                   >
                     <path
@@ -1132,7 +1307,7 @@
                     viewBox="0 0 16 16"
                   >
                     <path
-                      d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"
+                      d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71   1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"
                     />
                   </svg>
                   Write a message to Go Peru Now: +51-982-373-883
@@ -1145,9 +1320,8 @@
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
-                    class="bi bi-envelope-at-fill"
+                    class="bi bi-envelope-at-fill w-4 h-4 mr-2 text-green-700"
                     viewBox="0 0 16 16"
                   >
                     <path
@@ -1167,21 +1341,21 @@
           <div>
             <h5 class="mb-4 text-lg font-bold">Quick Message</h5>
             <form
-              action="https://formsubmit.co/your@email.com"
+              action="/footer-contact"
               method="POST"
               class="p-4 bg-white rounded-lg shadow"
             >
               <input
                 type="hidden"
-                name="_next"
+                name="next_"
                 value="https://goperunow.com/thank-you"
               />
               <input
                 type="hidden"
-                name="_subject"
+                name="subject"
                 value="Footer Contact Form Submission"
               />
-              <input type="text" name="_honey" style="display: none" />
+              <input type="text" name="honey" style="display: none" />
               <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
                 <div>
                   <label for="footerName" class="block mb-1 text-xs font-medium"
@@ -1230,6 +1404,7 @@
                   <input
                     type="checkbox"
                     id="footerConsent"
+                    name="footerConsent"
                     required
                     class="mr-2"
                   />
@@ -1253,6 +1428,7 @@
                     </svg>
                     Send Message
                   </button>
+                  <div id="footer-contact-message" style="display: none"></div>
                 </div>
               </div>
             </form>
@@ -1260,15 +1436,17 @@
         </div>
         <hr class="my-8 border-gray-300" />
         <div
-          class="flex flex-col items-center justify-between text-xs text-gray-500 md:flex-row"
+          class="flex flex-col items-center justify-between text-xs text-gray-800 md:flex-row"
         >
           <p class="mb-2 md:mb-0">
             &copy; 2010-<span id="currentYear"></span> Go Peru Now. All rights
             reserved.
           </p>
           <div>
-            <a href="#" class="mr-3 hover:underline">Peru Tourism Board</a>
-            <a href="#" class="hover:underline"
+            <a href="#" class="mr-3 hover:underline text-gray-900"
+              >Peru Tourism Board</a
+            >
+            <a href="#" class="hover:underline text-gray-900"
               >Adventure Travel Trade Association</a
             >
           </div>

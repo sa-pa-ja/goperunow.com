@@ -185,6 +185,7 @@
                 class="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
+                aria-label="Open mobile menu"
                 onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
               >
                 <svg
@@ -230,7 +231,7 @@
               <button
                 type="button"
                 onclick="document.getElementById('mobile-tours-dropdown').classList.toggle('hidden')"
-                class="block w-full px-3 py-2 text-base font-medium text-left text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
+                class="block w-full px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
               >
                 Our Tours
                 <svg
@@ -341,8 +342,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/huayraqpunku-viewpoint-tourists-horses-nature-experience-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192931/assets/go-peru-now-cocoliso-mare-and-foal-andes-horse-family.webp"
                 alt="Luxury Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -371,8 +373,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/huayruro-horse-eating-morning-feed-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192932/assets/go-peru-now-huayraqpunku-viewpoint-tourist-mountain-connection-cusco-2025.webp"
                 alt="Performance Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -401,8 +404,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/lupe-marina-horseback-riding-river-side-view-tambomachay-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192931/assets/go-peru-now-kusilluchayoq-horseback-group-tour-andean-journey-cusco-2025.webp"
                 alt="Sports Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -430,17 +434,21 @@
         <div
           class="absolute left-0 right-0 z-10 flex justify-center space-x-3 bottom-4"
         >
+          <!-- Carousel indicators -->
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="0"
+            aria-label="Go to slide 1"
           ></button>
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="1"
+            aria-label="Go to slide 2"
           ></button>
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="2"
+            aria-label="Go to slide 3"
           ></button>
         </div>
 
@@ -448,6 +456,7 @@
         <button
           class="absolute z-10 flex items-center justify-center w-12 h-12 text-white transition-all duration-300 transform -translate-y-1/2 left-4 top-1/2 bg-black/30 hover:bg-black/50 focus:outline-none"
           id="prev-btn"
+          aria-label="Previous slide"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -467,6 +476,7 @@
         <button
           class="absolute z-10 flex items-center justify-center w-12 h-12 text-white transition-all duration-300 transform -translate-y-1/2 right-4 top-1/2 bg-black/30 hover:bg-black/50 focus:outline-none"
           id="next-btn"
+          aria-label="Next slide"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -512,94 +522,105 @@
         <!-- Why Work With Us -->
         <section class="py-16 bg-white">
           <div class="container px-6 mx-auto">
-            <h2 class="mb-12 text-3xl font-bold text-center text-stone-800">
+            <h2
+              class="mb-12 text-4xl font-extrabold text-center text-stone-800 tracking-tight"
+            >
               Why Work With Go Peru Now
             </h2>
-
-            <div class="grid gap-10 md:grid-cols-3">
+            <div class="grid gap-8 md:grid-cols-3">
+              <!-- Card 1 -->
               <div
-                class="p-6 text-center transition duration-300 rounded-lg bg-stone-50 hover:shadow-md"
+                class="group relative bg-gradient-to-br from-amber-50 to-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 text-center border border-amber-100"
               >
                 <div
-                  class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100"
+                  class="flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-full bg-amber-200 group-hover:bg-amber-300 transition-all duration-300"
                 >
-                  <!-- <i class="text-3xl fas fa-horse-head text-amber-600"></i> -->
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
+                    width="40"
+                    height="40"
                     fill="currentColor"
-                    class="text-3xl bi bi-tree-fill text-amber-600"
-                    viewBox="0 0 16 16"
+                    class="text-amber-600"
+                    viewBox="0 0 640 640"
+                    aria-hidden="true"
                   >
+                    <title>Passion for Horses</title>
                     <path
-                      d="M8.416.223a.5.5 0 0 0-.832 0l-3 4.5A.5.5 0 0 0 5 5.5h.098L3.076 8.735A.5.5 0 0 0 3.5 9.5h.191l-1.638 3.276a.5.5 0 0 0 .447.724H7V16h2v-2.5h4.5a.5.5 0 0 0 .447-.724L12.31 9.5h.191a.5.5 0 0 0 .424-.765L10.902 5.5H11a.5.5 0 0 0 .416-.777z"
+                      d="M480 302.1L480 224L496 224L505.8 243.6C518.3 268.7 548 280 574.1 269.6C594.6 261.4 608 241.6 608 219.5L608 144C608 124.9 599.6 107.7 586.3 96L592 96C600.8 96 608 88.8 608 80C608 71.2 600.8 64 592 64L480 64C409.3 64 352 121.3 352 192L180.8 192C150.1 192 123.2 208.3 108.3 232.8C65.2 238.5 32 275.4 32 320L32 376C32 389.3 42.7 400 56 400C69.3 400 80 389.3 80 376L80 320C80 306.6 86.6 294.8 96.7 287.5C98.3 300.5 103 312.9 110.3 323.9L138.5 366.3C146.8 378.7 144.9 395 137.3 407.9C120.8 435.9 116.7 470.1 127.3 501.8L144.8 554.2C149.2 567.3 161.4 576.1 175.2 576.1L208.9 576.1C230.7 576.1 246.2 554.7 239.3 534L218.5 471.5C216.4 465.1 218 458.1 222.8 453.3L235.5 440.6C248.7 427.4 256.1 409.5 256.1 390.9C256.1 388.6 256 386.3 255.8 384L339.8 408C343.9 409.2 348 410.1 352.1 410.8L352 544C352 561.7 366.3 576 384 576L416 576C433.7 576 448 561.7 448 544L448 379.7C467.2 360.5 479.5 334 480 304L480 304L480 302.1zM528 128C536.8 128 544 135.2 544 144C544 152.8 536.8 160 528 160C519.2 160 512 152.8 512 144C512 135.2 519.2 128 528 128z"
                     />
                   </svg>
                 </div>
-                <h3 class="mb-3 text-xl font-semibold text-stone-800">
+                <h3
+                  class="mb-3 text-2xl font-bold text-stone-800 group-hover:text-amber-700 transition-all duration-300"
+                >
                   Passion for Horses
                 </h3>
-                <p class="text-stone-600">
+                <p class="text-stone-600 text-base leading-relaxed">
                   Work with these magnificent animals every day and share your
                   equestrian knowledge with adventure seekers.
                 </p>
               </div>
-
+              <!-- Card 2 -->
               <div
-                class="p-6 text-center transition duration-300 rounded-lg bg-stone-50 hover:shadow-md"
+                class="group relative bg-gradient-to-br from-amber-50 to-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 text-center border border-amber-100"
               >
                 <div
-                  class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100"
+                  class="flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-full bg-amber-200 group-hover:bg-amber-300 transition-all duration-300"
                 >
-                  <!-- <i class="text-3xl fas fa-mountain text-amber-600"></i> -->
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
+                    width="40"
+                    height="40"
                     fill="currentColor"
-                    class="text-3xl bi bi-map-fill text-amber-600"
+                    class="text-amber-600"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
+                    <title>Breathtaking Locations</title>
                     <path
                       fill-rule="evenodd"
                       d="M16 .5a.5.5 0 0 0-.598-.49L10.5.99 5.598.01a.5.5 0 0 0-.196 0l-5 1A.5.5 0 0 0 0 1.5v14a.5.5 0 0 0 .598.49l4.902-.98 4.902.98a.5.5 0 0 0 .196 0l5-1A.5.5 0 0 0 16 14.5zM5 14.09V1.11l.5-.1.5.1v12.98l-.402-.08a.5.5 0 0 0-.196 0zm5 .8V1.91l.402.08a.5.5 0 0 0 .196 0L11 1.91v12.98l-.5.1z"
                     />
                   </svg>
                 </div>
-                <h3 class="mb-3 text-xl font-semibold text-stone-800">
+                <h3
+                  class="mb-3 text-2xl font-bold text-stone-800 group-hover:text-amber-700 transition-all duration-300"
+                >
                   Breathtaking Locations
                 </h3>
-                <p class="text-stone-600">
+                <p class="text-stone-600 text-base leading-relaxed">
                   Experience Peru's most stunning landscapes while guiding
                   travelers through incredible horseback adventures.
                 </p>
               </div>
-
+              <!-- Card 3 -->
               <div
-                class="p-6 text-center transition duration-300 rounded-lg bg-stone-50 hover:shadow-md"
+                class="group relative bg-gradient-to-br from-amber-50 to-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 text-center border border-amber-100"
               >
                 <div
-                  class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100"
+                  class="flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-full bg-amber-200 group-hover:bg-amber-300 transition-all duration-300"
                 >
-                  <!-- <i class="text-3xl fas fa-users text-amber-600"></i> -->
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
+                    width="40"
+                    height="40"
                     fill="currentColor"
-                    class="text-3xl bi bi-people text-amber-600"
+                    class="text-amber-600"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
+                    <title>Amazing Team</title>
                     <path
                       d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"
                     />
                   </svg>
                 </div>
-                <h3 class="mb-3 text-xl font-semibold text-stone-800">
+                <h3
+                  class="mb-3 text-2xl font-bold text-stone-800 group-hover:text-amber-700 transition-all duration-300"
+                >
                   Amazing Team
                 </h3>
-                <p class="text-stone-600">
+                <p class="text-stone-600 text-base leading-relaxed">
                   Join a supportive community of horse lovers, adventure guides,
                   and travel enthusiasts who value teamwork.
                 </p>
@@ -966,39 +987,103 @@
     <!-- end of main -->
 
     <!-- beginning of footer -->
-    <footer class="py-10 text-gray-900 bg-gray-100">
+    <footer class="py-10 text-gray-900 bg-white">
       <div class="px-4 mx-auto max-w-7xl">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <!-- First column: Logo & Description -->
           <div>
-            <img
-              id="gpn"
-              alt="Go Peru Now Logo"
-              class="w-auto mx-auto mb-4 h-28"
-            />
+            <!-- Logo Section -->
+            <a href="/" class="flex items-center mb-4">
+              <span
+                class="text-4xl font-bold text-red-700 font-go-peru-now-italic"
+                >go</span
+              >
+              <span
+                class="text-4xl font-bold text-black font-go-peru-now-italic"
+                >peru</span
+              >
+              <span
+                class="text-4xl font-bold text-red-700 font-go-peru-now-italic"
+                >now</span
+              >
+            </a>
+
+            <!-- Description -->
             <p class="mb-4 text-sm text-justify">
               Discover authentic Andean adventures on horseback with Go Peru
               Now, a Cusco-based travel agency. Our guided rides connect you
               with breathtaking landscapes, ancestral stories, and unforgettable
               experiences—crafted with heart, precision, and cultural depth.
             </p>
-            <div class="flex flex-wrap justify-center gap-2">
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="gw" alt="" class="w-8 h-8 rounded-full" />
+
+            <!-- Partners/Social Section -->
+            <!-- <div class="flex flex-wrap justify-center gap-2">
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner GW"
+              >
+                <img
+                  src="../../assets/img/partners/guruwalk-go-peru-now.png"
+                  loading="lazy"
+                  alt="GW Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="gyg" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner GYG"
+              >
+                <img
+                  src="../../assets/img/partners/getyourguide-go-peru-now.jpg"
+                  loading="lazy"
+                  alt="GYG Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="anb" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner ANB"
+              >
+                <img
+                  src="../../assets/img/partners/airbnb-go-peru-now.png"
+                  loading="lazy"
+                  alt="ANB Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="vi" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner VI"
+              >
+                <img
+                  src="../../assets/img/partners/viator-go-peru-now.png"
+                  loading="lazy"
+                  alt="VI Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-              <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="tripaneer" alt="" class="w-8 h-8 rounded-full" />
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner Tripaneer"
+              >
+                <img
+                  src="../../assets/img/partners/tripaneer-go-peru-now.png"
+                  loading="lazy"
+                  alt="Tripaneer Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
               </a>
-            </div>
+            </div> -->
           </div>
           <!-- TailwindCSS floating action buttons -->
           <a
@@ -1048,121 +1133,141 @@
           </a>
           <!-- Second column: About Links -->
           <div>
-            <h5 class="mb-4 text-lg font-bold">About go peru now</h5>
+            <h2 class="mb-4 text-lg font-bold text-gray-900">
+              About Go Peru Now
+            </h2>
             <ul class="space-y-3 text-sm">
               <li>
                 <a
                   href="/components/us/who-we-are.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Want to get to know us? This is who we are
+                  <span>Want to get to know us? This is who we are</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/components/resources-and-policies/resources-and-policies.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Do you have questions? Here are our resources and policies
+                  <span
+                    >Do you have questions? Here are our resources and
+                    policies</span
+                  >
                 </a>
               </li>
               <li>
                 <a
                   href="/components/safety-and-trust/safety-and-trust.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Is it safe to travel with us? Trust and safety
+                  <span>Is it safe to travel with us? Trust and safety</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/components/contact-us/contact-us.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Want to talk to us? Contact us here.
+                  <span>Want to talk to us? Contact us here.</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/components/partnerships-and-community/partnerships-and-community.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Want to collaborate with us? Partnerships and community
+                  <span
+                    >Want to collaborate with us? Partnerships and
+                    community</span
+                  >
                 </a>
               </li>
               <li>
                 <a
                   href="/components/horsesback-experiences/horsesback-experiences.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  What experiences do we offer? Explore our routes
+                  <span>What experiences do we offer? Explore our routes</span>
                 </a>
               </li>
             </ul>
           </div>
           <!-- Third column: Contact Info -->
           <div>
-            <h5 class="mb-4 text-lg font-bold">Contact Us</h5>
+            <h2 class="mb-4 text-lg font-bold">Contact Us</h2>
             <ul class="space-y-3 text-sm">
               <li class="flex items-center">
                 <a
@@ -1172,14 +1277,13 @@
                   class="flex items-center text-green-700 hover:underline"
                 >
                   <svg
-                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
-                    class="bi bi-geo-fill me-1"
+                    class="bi bi-geo-fill me-1 w-4 h-4 mr-2 text-green-700"
                     viewBox="0 0 16 16"
                   >
                     <path
                       fill-rule="evenodd"
-                      d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.057.09V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411"
+                      d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0  0-.37.265.3 0 0 0-.057.09V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411"
                     />
                   </svg>
                   Mutual Aid – Lot C-4, Cusco, Cusco, Peru
@@ -1228,9 +1332,8 @@
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
-                    class="bi bi-envelope-at-fill"
+                    class="bi bi-envelope-at-fill w-4 h-4 mr-2 text-green-700"
                     viewBox="0 0 16 16"
                   >
                     <path
@@ -1248,9 +1351,9 @@
           </div>
           <!-- Fourth column: Quick Message Form -->
           <div>
-            <h5 class="mb-4 text-lg font-bold">Quick Message</h5>
+            <h2 class="mb-4 text-lg font-bold">Quick Message</h2>
             <form
-              action="https://formsubmit.co/your@email.com"
+              action="/footer-contact"
               method="POST"
               class="p-4 bg-white rounded-lg shadow"
             >
@@ -1313,6 +1416,7 @@
                   <input
                     type="checkbox"
                     id="footerConsent"
+                    name="footerConsent"
                     required
                     class="mr-2"
                   />
@@ -1336,6 +1440,7 @@
                     </svg>
                     Send Message
                   </button>
+                  <div id="footer-contact-message" style="display: none"></div>
                 </div>
               </div>
             </form>
@@ -1343,15 +1448,17 @@
         </div>
         <hr class="my-8 border-gray-300" />
         <div
-          class="flex flex-col items-center justify-between text-xs text-gray-500 md:flex-row"
+          class="flex flex-col items-center justify-between text-xs text-gray-800 md:flex-row"
         >
           <p class="mb-2 md:mb-0">
             &copy; 2010-<span id="currentYear"></span> Go Peru Now. All rights
             reserved.
           </p>
           <div>
-            <a href="#" class="mr-3 hover:underline">Peru Tourism Board</a>
-            <a href="#" class="hover:underline"
+            <a href="#" class="mr-3 hover:underline text-gray-900"
+              >Peru Tourism Board</a
+            >
+            <a href="#" class="hover:underline text-gray-900"
               >Adventure Travel Trade Association</a
             >
           </div>

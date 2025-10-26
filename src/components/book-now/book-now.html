@@ -185,6 +185,7 @@
                 class="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
+                aria-label="Open mobile menu"
                 onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
               >
                 <svg
@@ -230,7 +231,7 @@
               <button
                 type="button"
                 onclick="document.getElementById('mobile-tours-dropdown').classList.toggle('hidden')"
-                class="block w-full px-3 py-2 text-base font-medium text-left text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
+                class="block w-full px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
               >
                 Our Tours
                 <svg
@@ -341,8 +342,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/family-horseback-tour-huayllarqocha-community-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192937/assets/go-peru-now-horses-group-feeding-morning-care-andes.webp"
                 alt="Luxury Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -371,8 +373,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/family-learning-chuspiyoq-history-cultural-tour-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192937/assets/go-peru-now-horses-chuspiyoq-tourists-cultural-experience-cusco.webp"
                 alt="Performance Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -401,8 +404,9 @@
           >
             <div class="relative w-full h-full">
               <img
-                src="../../assets/img/horses-drinking-before-group-horseback-tour-go-peru-now.jpg"
+                src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192935/assets/go-peru-now-huayraqpunku-ascent-tourists-guide-dog-cusco-adventure-2025.webp"
                 alt="Sports Car"
+                loading="lazy"
                 class="object-cover w-full h-full"
               />
               <div
@@ -416,7 +420,7 @@
                     The future of driving is here today
                   </p>
                   <button
-                    class="px-6 py-3 text-lg font-semibold text-white transition-colors bg-emerald-600 hover:bg-emerald-700"
+                    class="px-6 py-3 text-lg font-semibold text-white transition-colors bg-emerald-800 hover:bg-emerald-900"
                   >
                     Explore Technology
                   </button>
@@ -430,17 +434,21 @@
         <div
           class="absolute left-0 right-0 z-10 flex justify-center space-x-3 bottom-4"
         >
+          <!-- Carousel indicators -->
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="0"
+            aria-label="Go to slide 1"
           ></button>
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="1"
+            aria-label="Go to slide 2"
           ></button>
           <button
             class="w-3 h-3 transition-all duration-300 rounded-full indicator bg-white/50 hover:bg-white focus:outline-none"
             data-slide="2"
+            aria-label="Go to slide 3"
           ></button>
         </div>
 
@@ -448,6 +456,7 @@
         <button
           class="absolute z-10 flex items-center justify-center w-12 h-12 text-white transition-all duration-300 transform -translate-y-1/2 left-4 top-1/2 bg-black/30 hover:bg-black/50 focus:outline-none"
           id="prev-btn"
+          aria-label="Previous slide"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -467,6 +476,7 @@
         <button
           class="absolute z-10 flex items-center justify-center w-12 h-12 text-white transition-all duration-300 transform -translate-y-1/2 right-4 top-1/2 bg-black/30 hover:bg-black/50 focus:outline-none"
           id="next-btn"
+          aria-label="Next slide"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -510,19 +520,23 @@
                 Adventure Details
               </h2>
 
-              <form class="space-y-6">
+              <form
+                id="booking-form"
+                class="booking-form"
+                method="POST"
+                action="/book"
+              >
                 <!-- Adventure Selection -->
                 <div>
-                  <label class="block mb-2 font-medium text-stone-700"
-                    >Select Adventure</label
-                  >
-                  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+                  <!-- <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div class="relative">
                       <input
                         class="hidden peer"
                         id="adventure_1"
                         type="radio"
-                        name="adventure"
+                        name="tour"
+                        value="Sacred Valley Exploration"
                         checked
                       />
                       <label
@@ -542,7 +556,8 @@
                         class="hidden peer"
                         id="adventure_2"
                         type="radio"
-                        name="adventure"
+                        name="tour"
+                        value="Andes Mountain Trek"
                       />
                       <label
                         class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50"
@@ -556,6 +571,147 @@
                         >
                       </label>
                     </div>
+                  </div> -->
+                  <!-- Tour Selection -->
+                  <div class="mb-8">
+                    <label
+                      class="block mb-4 text-xl font-semibold text-stone-800"
+                      >Select Your Tour</label
+                    >
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      <!-- Tour 1 -->
+                      <div class="relative fade-in">
+                        <input
+                          class="hidden peer"
+                          id="tour_3h"
+                          type="radio"
+                          name="tour"
+                          value="3-Hour Ride | express Horseback Tour in Cusco"
+                          checked
+                        />
+                        <label
+                          class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 hover:border-amber-400 peer-checked:border-amber-500 peer-checked:bg-amber-50"
+                          for="tour_3h"
+                        >
+                          <span class="block font-semibold text-stone-900"
+                            >3-Hour Ride</span
+                          >
+                          <span class="block mt-1 text-sm text-stone-600"
+                            >Express Horseback Tour in Cusco</span
+                          >
+                        </label>
+                      </div>
+
+                      <!-- Tour 2 -->
+                      <div class="relative fade-in">
+                        <input
+                          class="hidden peer"
+                          id="tour_4h"
+                          type="radio"
+                          name="tour"
+                          value="4-Hour Ride | Cultural Horseback Experience in Cusco"
+                        />
+                        <label
+                          class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 hover:border-amber-400 peer-checked:border-amber-500 peer-checked:bg-amber-50"
+                          for="tour_4h"
+                        >
+                          <span class="block font-semibold text-stone-900"
+                            >4-Hour Ride</span
+                          >
+                          <span class="block mt-1 text-sm text-stone-600"
+                            >Cultural Horseback Experience in Cusco</span
+                          >
+                        </label>
+                      </div>
+
+                      <!-- Tour 3 -->
+                      <div class="relative fade-in">
+                        <input
+                          class="hidden peer"
+                          id="tour_half_day"
+                          type="radio"
+                          name="tour"
+                          value="Half-Day Ride | Panoramic Horseback Tour in Cusco"
+                        />
+                        <label
+                          class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 hover:border-amber-400 peer-checked:border-amber-500 peer-checked:bg-amber-50"
+                          for="tour_half_day"
+                        >
+                          <span class="block font-semibold text-stone-900"
+                            >Half-Day Ride</span
+                          >
+                          <span class="block mt-1 text-sm text-stone-600"
+                            >Panoramic Horseback Tour in Cusco</span
+                          >
+                        </label>
+                      </div>
+
+                      <!-- Tour 4 -->
+                      <div class="relative fade-in">
+                        <input
+                          class="hidden peer"
+                          id="tour_apu"
+                          type="radio"
+                          name="tour"
+                          value="Apu Katunki | Sacred Mountain Horseback Adventure"
+                        />
+                        <label
+                          class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 hover:border-amber-400 peer-checked:border-amber-500 peer-checked:bg-amber-50"
+                          for="tour_apu"
+                        >
+                          <span class="block font-semibold text-stone-900"
+                            >Apu Katunki</span
+                          >
+                          <span class="block mt-1 text-sm text-stone-600"
+                            >Sacred Mountain Horseback Adventure</span
+                          >
+                        </label>
+                      </div>
+
+                      <!-- Tour 5 -->
+                      <div class="relative fade-in">
+                        <input
+                          class="hidden peer"
+                          id="tour_yanaqocha"
+                          type="radio"
+                          name="tour"
+                          value="Yanaqocha & Qeullaqocha | Lakes and Llamas Cultural Ride"
+                        />
+                        <label
+                          class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 hover:border-amber-400 peer-checked:border-amber-500 peer-checked:bg-amber-50"
+                          for="tour_yanaqocha"
+                        >
+                          <span class="block font-semibold text-stone-900"
+                            >Yanaqocha & Qeullaqocha</span
+                          >
+                          <span class="block mt-1 text-sm text-stone-600"
+                            >Lakes and Llamas Cultural Ride</span
+                          >
+                        </label>
+                      </div>
+
+                      <!-- Tour 6 -->
+                      <div class="relative fade-in">
+                        <input
+                          class="hidden peer"
+                          id="tour_huchuy"
+                          type="radio"
+                          name="tour"
+                          value="Huchuy Qosqo | Full Inca Horseback Expedition"
+                        />
+                        <label
+                          class="block p-4 transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 hover:border-amber-400 peer-checked:border-amber-500 peer-checked:bg-amber-50"
+                          for="tour_huchuy"
+                        >
+                          <span class="block font-semibold text-stone-900"
+                            >Huchuy Qosqo</span
+                          >
+                          <span class="block mt-1 text-sm text-stone-600"
+                            >Full Inca Horseback Expedition</span
+                          >
+                        </label>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -563,33 +719,36 @@
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                   <div>
                     <label
-                      for="start_date"
+                      for="date"
                       class="block mb-2 font-medium text-stone-700"
                       >Start Date</label
                     >
                     <div class="relative">
                       <input
                         type="date"
-                        id="start_date"
+                        id="date"
+                        name="date"
+                        required
                         class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       />
                     </div>
                   </div>
                   <div>
                     <label
-                      for="participants"
+                      for="guests"
                       class="block mb-2 font-medium text-stone-700"
                       >Number of Riders</label
                     >
                     <select
-                      id="participants"
+                      id="guests"
+                      name="guests"
                       class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                     >
-                      <option>1 rider</option>
-                      <option selected>2 riders</option>
-                      <option>3 riders</option>
-                      <option>4 riders</option>
-                      <option>5+ riders (group discount)</option>
+                      <option value="1">1 rider</option>
+                      <option value="2" selected>2 riders</option>
+                      <option value="3">3 riders</option>
+                      <option value="4">4 riders</option>
+                      <option value="5">5+ riders (group discount)</option>
                     </select>
                   </div>
                 </div>
@@ -609,6 +768,8 @@
                       <input
                         type="text"
                         id="first_name"
+                        name="first_name"
+                        required
                         class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       />
                     </div>
@@ -621,6 +782,8 @@
                       <input
                         type="text"
                         id="last_name"
+                        name="last_name"
+                        required
                         class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       />
                     </div>
@@ -635,6 +798,8 @@
                     <input
                       type="email"
                       id="email"
+                      name="email"
+                      required
                       class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                     />
                   </div>
@@ -648,6 +813,8 @@
                     <input
                       type="tel"
                       id="phone"
+                      name="phone"
+                      required
                       class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                     />
                   </div>
@@ -665,6 +832,7 @@
                         id="level_beginner"
                         type="radio"
                         name="experience"
+                        value="Beginner"
                       />
                       <label
                         class="block p-4 text-center transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50"
@@ -681,6 +849,7 @@
                         id="level_intermediate"
                         type="radio"
                         name="experience"
+                        value="Intermediate"
                         checked
                       />
                       <label
@@ -698,6 +867,7 @@
                         id="level_advanced"
                         type="radio"
                         name="experience"
+                        value="Advanced"
                       />
                       <label
                         class="block p-4 text-center transition-all duration-300 border-2 rounded-lg cursor-pointer border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50"
@@ -714,25 +884,57 @@
                 <!-- Special Requests -->
                 <div>
                   <label
-                    for="requests"
+                    for="message"
                     class="block mb-2 font-medium text-stone-700"
                     >Special Requests or Requirements</label
                   >
                   <textarea
-                    id="requests"
+                    id="message"
+                    name="message"
                     rows="4"
                     class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                    placeholder="Dietary restrictions, health considerations, etc."
+                    placeholder="Dietary restrictions, health considerations, experience level details, etc."
                   ></textarea>
                 </div>
+
+                <!-- Success/Error Message Container -->
+                <div
+                  id="form-message"
+                  style="display: none"
+                  class="p-4 mb-4 rounded-lg"
+                ></div>
 
                 <!-- Submit Button -->
                 <div class="pt-4">
                   <button
                     type="submit"
-                    class="w-full px-6 py-4 text-lg font-bold text-white transition-colors duration-300 rounded-lg bg-amber-600 hover:bg-amber-700"
+                    id="submit-btn"
+                    class="w-full px-6 py-4 text-lg font-bold text-white transition-colors duration-300 rounded-lg bg-amber-800 hover:bg-amber-900 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Reserve Your Adventure
+                    <span id="btn-text">Reserve Your Adventure</span>
+                    <span id="btn-loading" style="display: none">
+                      <svg
+                        class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          class="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          stroke-width="4"
+                        ></circle>
+                        <path
+                          class="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      Sending...
+                    </span>
                   </button>
                   <p class="mt-4 text-sm text-center text-stone-500">
                     No payment required now. We'll confirm your reservation and
@@ -752,8 +954,9 @@
 
               <div class="mb-6 overflow-hidden rounded-lg">
                 <img
-                  src="../../assets/img/german-tourists-horseback-riding-andes-experience-go-peru-now.jpg"
+                  src="https://res.cloudinary.com/dccqhwinq/image/upload/q_auto,f_auto,w_auto/v1757192929/assets/family-horseback-tour-huayllarqocha-community-go-peru-now.webp"
                   alt="Horse adventure"
+                  loading="lazy"
                   class="object-cover w-full h-48"
                 />
               </div>
@@ -903,7 +1106,7 @@
             class="w-20 h-1 mx-auto mb-8 bg-gradient-to-r from-amber-600 to-amber-800"
           ></div>
 
-          <div class="grid grid-cols-1 md:grid极速赛车开奖直播-cols-3 gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="text-center">
               <div
                 class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100"
@@ -937,7 +1140,7 @@
                 <!-- <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="w-8 h-8 text-amber-700"
-                  viewBox="0 极速赛车开奖直播0 20 20"
+                  viewBox="0 0 20 20"
                   fill="currentColor"
                 >
                   <path d="M极速赛车开奖直播10 12a2 2 0 100-4 2 2 0 000 4z" />
@@ -1014,14 +1217,15 @@
     </main>
     <!-- end of main -->
     <!-- beginning of footer -->
-    <footer class="py-10 text-gray-900 bg-gray-100">
+    <footer class="py-10 text-gray-900 bg-white">
       <div class="px-4 mx-auto max-w-7xl">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <!-- First column: Logo & Description -->
-          <div>
+          <!-- <div>
             <img
               id="gpn"
               alt="Go Peru Now Logo"
+              loading="lazy"
               class="w-auto mx-auto mb-4 h-28"
             />
             <p class="mb-4 text-sm text-justify">
@@ -1032,21 +1236,140 @@
             </p>
             <div class="flex flex-wrap justify-center gap-2">
               <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="gw" alt="" class="w-8 h-8 rounded-full" />
+                <img
+                  id="gw"
+                  loading="lazy"
+                  alt=""
+                  class="w-8 h-8 rounded-full"
+                />
               </a>
               <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="gyg" alt="" class="w-8 h-8 rounded-full" />
+                <img
+                  id="gyg"
+                  loading="lazy"
+                  alt=""
+                  class="w-8 h-8 rounded-full"
+                />
               </a>
               <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="anb" alt="" class="w-8 h-8 rounded-full" />
+                <img
+                  id="anb"
+                  loading="lazy"
+                  alt=""
+                  class="w-8 h-8 rounded-full"
+                />
               </a>
               <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="vi" alt="" class="w-8 h-8 rounded-full" />
+                <img
+                  id="vi"
+                  loading="lazy"
+                  alt=""
+                  class="w-8 h-8 rounded-full"
+                />
               </a>
               <a href="http://" target="_blank" rel="noopener noreferrer">
-                <img id="tripaneer" alt="" class="w-8 h-8 rounded-full" />
+                <img
+                  id="tripaneer"
+                  loading="lazy"
+                  alt=""
+                  class="w-8 h-8 rounded-full"
+                />
               </a>
             </div>
+          </div> -->
+          <div>
+            <!-- Logo Section -->
+            <a href="/" class="flex items-center mb-4">
+              <span
+                class="text-4xl font-bold text-red-700 font-go-peru-now-italic"
+                >go</span
+              >
+              <span
+                class="text-4xl font-bold text-black font-go-peru-now-italic"
+                >peru</span
+              >
+              <span
+                class="text-4xl font-bold text-red-700 font-go-peru-now-italic"
+                >now</span
+              >
+            </a>
+
+            <!-- Description -->
+            <p class="mb-4 text-sm text-justify">
+              Discover authentic Andean adventures on horseback with Go Peru
+              Now, a Cusco-based travel agency. Our guided rides connect you
+              with breathtaking landscapes, ancestral stories, and unforgettable
+              experiences—crafted with heart, precision, and cultural depth.
+            </p>
+
+            <!-- Partners/Social Section -->
+            <!-- <div class="flex flex-wrap justify-center gap-2">
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner GW"
+              >
+                <img
+                  src="../../assets/img/partners/guruwalk-go-peru-now.png"
+                  loading="lazy"
+                  alt="GW Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
+              </a>
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner GYG"
+              >
+                <img
+                  src="../../assets/img/partners/getyourguide-go-peru-now.jpg"
+                  loading="lazy"
+                  alt="GYG Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
+              </a>
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner ANB"
+              >
+                <img
+                  src="../../assets/img/partners/airbnb-go-peru-now.png"
+                  loading="lazy"
+                  alt="ANB Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
+              </a>
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner VI"
+              >
+                <img
+                  src="../../assets/img/partners/viator-go-peru-now.png"
+                  loading="lazy"
+                  alt="VI Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
+              </a>
+              <a
+                href="http://"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Partner Tripaneer"
+              >
+                <img
+                  src="../../assets/img/partners/tripaneer-go-peru-now.png"
+                  loading="lazy"
+                  alt="Tripaneer Logo"
+                  class="w-8 h-8 rounded-full object-cover border border-gray-200 shadow-sm transition duration-200 hover:scale-105"
+                />
+              </a>
+            </div> -->
           </div>
           <!-- TailwindCSS floating action buttons -->
           <a
@@ -1096,121 +1419,141 @@
           </a>
           <!-- Second column: About Links -->
           <div>
-            <h5 class="mb-4 text-lg font-bold">About go peru now</h5>
+            <h2 class="mb-4 text-lg font-bold text-gray-900">
+              About Go Peru Now
+            </h2>
             <ul class="space-y-3 text-sm">
               <li>
                 <a
                   href="/components/us/who-we-are.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Want to get to know us? This is who we are
+                  <span>Want to get to know us? This is who we are</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/components/resources-and-policies/resources-and-policies.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Do you have questions? Here are our resources and policies
+                  <span
+                    >Do you have questions? Here are our resources and
+                    policies</span
+                  >
                 </a>
               </li>
               <li>
                 <a
                   href="/components/safety-and-trust/safety-and-trust.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Is it safe to travel with us? Trust and safety
+                  <span>Is it safe to travel with us? Trust and safety</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/components/contact-us/contact-us.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Want to talk to us? Contact us here.
+                  <span>Want to talk to us? Contact us here.</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/components/partnerships-and-community/partnerships-and-community.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  Want to collaborate with us? Partnerships and community
+                  <span
+                    >Want to collaborate with us? Partnerships and
+                    community</span
+                  >
                 </a>
               </li>
               <li>
                 <a
                   href="/components/horsesback-experiences/horsesback-experiences.html"
-                  class="flex items-center text-green-700 hover:underline"
+                  class="flex items-center text-green-700 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <svg
-                    class="w-4 h-4 mr-2"
+                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       fill-rule="evenodd"
                       d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      clip-rule="evenodd"
                     />
                   </svg>
-                  What experiences do we offer? Explore our routes
+                  <span>What experiences do we offer? Explore our routes</span>
                 </a>
               </li>
             </ul>
           </div>
           <!-- Third column: Contact Info -->
           <div>
-            <h5 class="mb-4 text-lg font-bold">Contact Us</h5>
+            <h2 class="mb-4 text-lg font-bold">Contact Us</h2>
             <ul class="space-y-3 text-sm">
               <li class="flex items-center">
                 <a
@@ -1220,14 +1563,13 @@
                   class="flex items-center text-green-700 hover:underline"
                 >
                   <svg
-                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
-                    class="bi bi-geo-fill me-1"
+                    class="bi bi-geo-fill me-1 w-4 h-4 mr-2 text-green-700"
                     viewBox="0 0 16 16"
                   >
                     <path
                       fill-rule="evenodd"
-                      d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.057.09V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411"
+                      d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.057.09V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.680.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411"
                     />
                   </svg>
                   Mutual Aid – Lot C-4, Cusco, Cusco, Peru
@@ -1276,9 +1618,8 @@
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4 mr-2 text-green-700"
                     fill="currentColor"
-                    class="bi bi-envelope-at-fill"
+                    class="bi bi-envelope-at-fill w-4 h-4 mr-2 text-green-700"
                     viewBox="0 0 16 16"
                   >
                     <path
@@ -1296,9 +1637,9 @@
           </div>
           <!-- Fourth column: Quick Message Form -->
           <div>
-            <h5 class="mb-4 text-lg font-bold">Quick Message</h5>
+            <h2 class="mb-4 text-lg font-bold">Quick Message</h2>
             <form
-              action="https://formsubmit.co/your@email.com"
+              action="/footer-contact"
               method="POST"
               class="p-4 bg-white rounded-lg shadow"
             >
@@ -1361,6 +1702,7 @@
                   <input
                     type="checkbox"
                     id="footerConsent"
+                    name="footerConsent"
                     required
                     class="mr-2"
                   />
@@ -1384,6 +1726,7 @@
                     </svg>
                     Send Message
                   </button>
+                  <div id="footer-contact-message" style="display: none"></div>
                 </div>
               </div>
             </form>
@@ -1391,15 +1734,17 @@
         </div>
         <hr class="my-8 border-gray-300" />
         <div
-          class="flex flex-col items-center justify-between text-xs text-gray-500 md:flex-row"
+          class="flex flex-col items-center justify-between text-xs text-gray-800 md:flex-row"
         >
           <p class="mb-2 md:mb-0">
             &copy; 2010-<span id="currentYear"></span> Go Peru Now. All rights
             reserved.
           </p>
           <div>
-            <a href="#" class="mr-3 hover:underline">Peru Tourism Board</a>
-            <a href="#" class="hover:underline"
+            <a href="#" class="mr-3 font-semibold hover:underline text-gray-900"
+              >Peru Tourism Board</a
+            >
+            <a href="#" class="font-semibold hover:underline text-gray-900"
               >Adventure Travel Trade Association</a
             >
           </div>
