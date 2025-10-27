@@ -5,6 +5,8 @@
 
 import { initCarousel } from "./js/carousel.js";
 import { initContactMap } from "./js/contactMap.js";
+
+import bookingManager from "./js/booking.js";
 // ...existing code...
 import "./js/faq.js";
 import "./js/3-hours.js";
@@ -76,8 +78,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ✅ INICIALIZAR SOLO UN SISTEMA DE BOOKING
-  setupBookingForm();
+  // ✅ INICIALIZAR SISTEMA DE BOOKING AVANZADO
+  bookingManager.init();
 
   console.log("✅ Todas las funcionalidades inicializadas");
 

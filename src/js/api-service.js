@@ -74,7 +74,7 @@ class ApiService {
    * Create booking
    */
   async createBooking(bookingData) {
-    return this.request("/api/bookings", {
+    return this.request("/book", {
       method: "POST",
       body: JSON.stringify(bookingData),
     });
