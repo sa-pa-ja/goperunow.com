@@ -1,8 +1,8 @@
 # app/main.py
-from fastapi import FastAPI, Request, status, Depends
+from fastapi import FastAPI, Request, status, Depends, Form
+from fastapi.responses import JSONResponse, FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, FileResponse
 from pydantic import ValidationError
 import os
 import logging
@@ -76,6 +76,34 @@ async def check_static():
         "index_exists": os.path.exists(index_path),
         "files_in_dist": os.listdir(DIST_DIR) if os.path.exists(DIST_DIR) else []
     }
+
+# # MONTA LOS ARCHIVOS ESTÁTICOS AL FINAL
+# app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="static")
+
+# ...existing imports and endpoints...
+
+@app.post("/footer-contact")
+async def footer_contact(
+    name: str = Form(...),
+    email: str = Form(...),
+    message: str = Form(...),
+    subject: str = Form("Footer Contact Form Submission"),
+    next_: str = Form(None),
+    honey: str = Form("")
+):
+    if honey:  # Anti-spam honeypot
+        return JSONResponse({"success": False, "message": "Spam detected."}, status_code=400)
+    send_contact_email({
+        "first_name": name,
+        "last_name": "",
+        "email": email,
+        "phone": "",
+        "subject": subject,
+        "message": message,
+    })
+    if next_:
+        return RedirectResponse(next_, status_code=303)
+    return {"success": True, "message": "Thank you for your message!"}
 
 # MONTA LOS ARCHIVOS ESTÁTICOS AL FINAL
 app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="static")

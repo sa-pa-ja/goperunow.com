@@ -8,6 +8,12 @@ import { initContactMap } from "./js/contactMap.js";
 
 import bookingManager from "./js/booking.js";
 // ...existing code...
+
+// ...otros imports...
+import contactFormManager from "./js/contactForm.js";
+
+import footerContactFormManager from "./js/footerContactForm.js";
+
 import "./js/faq.js";
 import "./js/3-hours.js";
 import "./js/4-hours.js";
@@ -20,7 +26,6 @@ import "./js/contactMap.js";
 // ✅ Importar setupBookingForm (sistema principal)
 import { setupBookingForm } from "./js/book-now.js";
 // En tu src/index.js, agrega esta importación
-import { setupContactForm } from "./js/contactForm.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   console.log("🚀 Go Peru Now - Frontend cargado completamente");
@@ -81,8 +86,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // ✅ INICIALIZAR SISTEMA DE BOOKING AVANZADO
   bookingManager.init();
 
-  console.log("✅ Todas las funcionalidades inicializadas");
+  // ...otros inicializadores...
+  contactFormManager.init();
 
-  // ✅ INICIALIZAR FORMULARIO DE CONTACTO
-  setupContactForm();
+  // ...otros inicializadores...
+  footerContactFormManager.init();
+
+  console.log("✅ Todas las funcionalidades inicializadas");
 });
