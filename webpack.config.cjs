@@ -385,8 +385,7 @@ module.exports = {
       directory: path.resolve(__dirname, "dist"),
     },
     compress: true,
-    // port: 3000,
-    port: "auto",
+    port: 3000,
     open: true,
     hot: true,
     historyApiFallback: true, // ✅ Para SPA routing

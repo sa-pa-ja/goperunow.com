@@ -13,8 +13,8 @@ import "./js/yuchuy-qosqo.js";
 import "./js/yanaqocha-qeullaqocha.js";
 import "./js/contactMap.js";
 
-// ✅ Importar BookingManager (nuevo sistema)
-import BookingManager from "./js/booking.js";
+// ✅ Importar setupBookingForm (sistema principal)
+import { setupBookingForm } from "./js/book-now.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   console.log("🚀 Go Peru Now - Frontend cargado completamente");
@@ -44,12 +44,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ✅ INICIALIZAR BOOKING MANAGER SOLO SI EXISTE EL FORMULARIO
-  const bookingForm = document.getElementById("booking-form");
-  if (bookingForm) {
-    BookingManager.init();
-  }
-
   // Footer contact form (frontend only)
   const footerForm = document.getElementById("footerContactForm");
   if (footerForm) {
@@ -67,6 +61,9 @@ document.addEventListener("DOMContentLoaded", function () {
       this.reset();
     });
   }
+
+  // ✅ INICIALIZAR SOLO UN SISTEMA DE BOOKING
+  setupBookingForm();
 
   console.log("✅ Todas las funcionalidades inicializadas");
 });
