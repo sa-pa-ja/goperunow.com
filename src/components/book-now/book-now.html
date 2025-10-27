@@ -37,6 +37,11 @@
     <%= htmlWebpackPlugin.options.schemaMarkup %>
     <!-- tailwindcss cli link -->
     <link rel="stylesheet" href="../../css/output.css" />
+    <!-- intl-tel-input CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.css"
+    />
   </head>
   <body>
     <!-- beginning of header -->
@@ -528,7 +533,6 @@
               >
                 <!-- Adventure Selection -->
                 <div>
-
                   <!-- <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div class="relative">
                       <input
@@ -1752,5 +1756,15 @@
       </div>
     </footer>
     <!-- end of footer -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
+    <script>
+      const input = document.querySelector("#phone");
+      window.intlTelInput(input, {
+        initialCountry: "us", // o el país que prefieras por defecto
+        excludeCountries: ["pe"], // excluye Perú si quieres
+        utilsScript:
+          "https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/utils.js",
+      });
+    </script>
   </body>
 </html>

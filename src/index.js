@@ -3,7 +3,9 @@
 // Archivo: src/index.js
 // ===================================
 
-import "./js/carousel.js";
+import { initCarousel } from "./js/carousel.js";
+import { initContactMap } from "./js/contactMap.js";
+// ...existing code...
 import "./js/faq.js";
 import "./js/3-hours.js";
 import "./js/4-hours.js";
@@ -15,6 +17,8 @@ import "./js/contactMap.js";
 
 // ✅ Importar setupBookingForm (sistema principal)
 import { setupBookingForm } from "./js/book-now.js";
+// En tu src/index.js, agrega esta importación
+import { setupContactForm } from "./js/contactForm.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   console.log("🚀 Go Peru Now - Frontend cargado completamente");
@@ -22,6 +26,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // Inicializar timeline de Sacred Valley (yuchuy-qosqo)
   if (typeof initSacredValleyTimeline !== "undefined") {
     initSacredValleyTimeline();
+  }
+
+  // Inicializar el carousel si existe en la página
+  if (document.querySelector(".carousel")) {
+    initCarousel();
+  }
+
+  // Inicializa el mapa de contacto si existe el div #map
+  if (document.getElementById("map")) {
+    initContactMap();
   }
 
   // Manejar formulario de contacto (frontend only)
@@ -66,4 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupBookingForm();
 
   console.log("✅ Todas las funcionalidades inicializadas");
+
+  // ✅ INICIALIZAR FORMULARIO DE CONTACTO
+  setupContactForm();
 });

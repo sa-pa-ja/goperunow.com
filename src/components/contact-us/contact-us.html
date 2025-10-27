@@ -41,6 +41,11 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="preconnect" href="https://unpkg.com" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- intl-tel-input CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.css"
+    />
   </head>
   <body>
     <!-- beginning of header -->
@@ -703,6 +708,7 @@
                       name="phone"
                       class="w-full p-3 border rounded-lg border-stone-300 form-input focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                       autocomplete="tel"
+                      required
                     />
                   </div>
 
@@ -1454,5 +1460,29 @@
       </div>
     </footer>
     <!-- end of footer -->
+
+    <!-- intl-tel-input JS -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js"></script>
+    <script>
+      // const input = document.querySelector("#phone");
+      // window.intlTelInput(input, {
+      //   initialCountry: "auto",
+      //   geoIpLookup: (callback) => {
+      //     fetch("https://ipinfo.io/json?token=tu_token_aqui")
+      //       .then((res) => res.json())
+      //       .then((data) => callback(data.country))
+      //       .catch(() => callback("pe")); // fallback a Perú
+      //   },
+      //   utilsScript:
+      //     "https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/utils.js",
+      // });
+      const input = document.querySelector("#phone");
+      window.intlTelInput(input, {
+        initialCountry: "us", // o el país que prefieras por defecto
+        excludeCountries: ["pe"], // excluye Perú si quieres
+        utilsScript:
+          "https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/utils.js",
+      });
+    </script>
   </body>
 </html>
