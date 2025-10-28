@@ -14,7 +14,7 @@ import contactFormManager from "./js/contactForm.js";
 
 import footerContactFormManager from "./js/footerContactForm.js";
 
-import "./js/faq.js";
+import { toggleFaq } from "./js/faq.js";
 import { initTimeline } from "./js/3-hours.js";
 import { initFourHoursTimeline } from "./js/4-hours.js";
 import { initApuKatunkiTimeline } from "./js/apu-katunki.js";
@@ -74,6 +74,14 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typeof initYanaqochaTimeline === "function") {
     initYanaqochaTimeline();
   }
+
+  // Asignar eventos FAQ de manera profesional
+  document.querySelectorAll("[data-faq-id]").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const id = btn.getAttribute("data-faq-id");
+      toggleFaq(id);
+    });
+  });
 
   // Manejar formulario de contacto (frontend only)
   const contactForm = document.getElementById("contactForm");
