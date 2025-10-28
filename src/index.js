@@ -15,12 +15,12 @@ import contactFormManager from "./js/contactForm.js";
 import footerContactFormManager from "./js/footerContactForm.js";
 
 import "./js/faq.js";
-import "./js/3-hours.js";
-import "./js/4-hours.js";
-import "./js/apu-katunki.js";
-import "./js/half-day.js";
-import "./js/yuchuy-qosqo.js";
-import "./js/yanaqocha-qeullaqocha.js";
+import { initTimeline } from "./js/3-hours.js";
+import { initFourHoursTimeline } from "./js/4-hours.js";
+import { initApuKatunkiTimeline } from "./js/apu-katunki.js";
+import { initHalfDayTimeline } from "./js/half-day.js";
+import { initSacredValleyTimeline } from "./js/yuchuy-qosqo.js";
+import { initYanaqochaTimeline } from "./js/yanaqocha-qeullaqocha.js";
 import "./js/contactMap.js";
 
 // ✅ Importar setupBookingForm (sistema principal)
@@ -43,6 +43,36 @@ document.addEventListener("DOMContentLoaded", function () {
   // Inicializa el mapa de contacto si existe el div #map
   if (document.getElementById("map")) {
     initContactMap();
+  }
+
+  // Inicializar timeline de 3-hours
+  if (typeof initTimeline === "function") {
+    initTimeline();
+  }
+
+  // Inicializar timeline de 4-hours
+  if (typeof initFourHoursTimeline === "function") {
+    initFourHoursTimeline();
+  }
+
+  // Inicializar timeline de Apu Katunki
+  if (typeof initApuKatunkiTimeline === "function") {
+    initApuKatunkiTimeline();
+  }
+
+  // Inicializar timeline de Half Day
+  if (typeof initHalfDayTimeline === "function") {
+    initHalfDayTimeline();
+  }
+
+  // Inicializar timeline de Sacred Valley (yuchuy-qosqo)
+  if (typeof initSacredValleyTimeline === "function") {
+    initSacredValleyTimeline();
+  }
+
+  // Inicializar timeline de Yanaqocha & Qeullaqocha
+  if (typeof initYanaqochaTimeline === "function") {
+    initYanaqochaTimeline();
   }
 
   // Manejar formulario de contacto (frontend only)
