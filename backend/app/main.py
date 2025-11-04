@@ -29,16 +29,16 @@ app.add_middleware(
 )
 
 # Static files (serving dist/)
-DIST_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../dist'))
+DIST_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist'))
 
-@app.get("/")
+@app.get("/api/")
 def read_index():
     index_path = os.path.join(DIST_DIR, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path)
     return JSONResponse({"error": "index.html not found"}, status_code=404)
 
-@app.post("/book", status_code=status.HTTP_200_OK)
+@app.post("/api/book", status_code=status.HTTP_200_OK)
 async def book(booking: BookingRequest):
     try:
         send_booking_email(booking.dict())
@@ -50,7 +50,7 @@ async def book(booking: BookingRequest):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
-@app.post("/contact", status_code=status.HTTP_200_OK)
+@app.post("/api/contact", status_code=status.HTTP_200_OK)
 async def contact(contact: ContactRequest):
     try:
         send_contact_email(contact.dict())
@@ -62,7 +62,7 @@ async def contact(contact: ContactRequest):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
-@app.get("/health")
+@app.get("/api/health")
 async def health_check():
     return {"status": "healthy", "service": "Go Peru Now Backend"}
 
@@ -104,6 +104,7 @@ async def footer_contact(
     if next_:
         return RedirectResponse(next_, status_code=303)
     return {"success": True, "message": "Thank you for your message!"}
+
 
 # MONTA LOS ARCHIVOS ESTÁTICOS AL FINAL
 app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="static")

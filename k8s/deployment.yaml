@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: gpn
-          image: dev1satur/gpn:latest
+          image: gcr.io/gpn-web-01/gpn:latest
           ports:
             - containerPort: 80

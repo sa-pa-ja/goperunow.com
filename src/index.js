@@ -22,9 +22,6 @@ import { initHalfDayTimeline } from "./js/half-day.js";
 import { initSacredValleyTimeline } from "./js/yuchuy-qosqo.js";
 import { initYanaqochaTimeline } from "./js/yanaqocha-qeullaqocha.js";
 import "./js/contactMap.js";
-
-// ✅ Importar setupBookingForm (sistema principal)
-import { setupBookingForm } from "./js/book-now.js";
 // En tu src/index.js, agrega esta importación
 
 document.addEventListener("DOMContentLoaded", function () {

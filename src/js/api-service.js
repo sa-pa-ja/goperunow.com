@@ -18,7 +18,7 @@ class ApiService {
     if (hostname === "localhost" || hostname === "127.0.0.1") {
       return "http://localhost:8000";
     } else if (hostname.includes("goperunow.com")) {
-      return "https://api.goperunow.com";
+      return "https://goperunow.com";
     } else {
       return "http://localhost:8000"; // fallback
     }
@@ -74,7 +74,7 @@ class ApiService {
    * Create booking
    */
   async createBooking(bookingData) {
-    return this.request("/book", {
+    return this.request("/api/book", {
       method: "POST",
       body: JSON.stringify(bookingData),
     });
