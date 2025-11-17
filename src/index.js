@@ -24,6 +24,9 @@ import { initYanaqochaTimeline } from "./js/yanaqocha-qeullaqocha.js";
 import "./js/contactMap.js";
 // En tu src/index.js, agrega esta importación
 
+// main.js - Archivo principal que importa los módulos
+import { initializeNavigation } from "./js/navigation.js";
+
 document.addEventListener("DOMContentLoaded", function () {
   console.log("🚀 Go Peru Now - Frontend cargado completamente");
 
@@ -71,6 +74,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typeof initYanaqochaTimeline === "function") {
     initYanaqochaTimeline();
   }
+
+  // Inicializar navegación
+  initializeNavigation();
 
   // Asignar eventos FAQ de manera profesional
   document.querySelectorAll("[data-faq-id]").forEach((btn) => {

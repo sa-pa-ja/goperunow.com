@@ -43,8 +43,9 @@
     <header>
       <!-- beginning of navbar -->
       <!-- Navigation Bar -->
+      <!-- Navigation Bar -->
       <nav
-        class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700"
+        class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700"
       >
         <div class="px-4 mx-auto max-w-7xl">
           <div class="flex items-center justify-between h-16">
@@ -64,30 +65,30 @@
               >
             </a>
             <div class="items-center justify-end hidden w-full lg:flex">
-              <ul class="flex items-center space-x-4">
+              <ul class="flex items-center space-x-1">
                 <li>
                   <a
                     href="/"
-                    class="lg:relative text-gray-700 dark:text-gray-200 px-3 py-2 rounded-md text-sm font-medium transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 lg:after:absolute lg:after:left-0 lg:after:bottom-0 lg:after:w-0 lg:after:h-0.5 lg:after:bg-blue-600 lg:after:transition-all lg:after:duration-300 lg:hover:after:w-full text-justify"
+                    class="relative text-gray-700 dark:text-gray-200 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
                     >Home</a
                   >
                 </li>
                 <li>
                   <a
                     href="/components/about-us/about-us.html"
-                    class="lg:relative text-gray-700 dark:text-gray-200 px-3 py-2 rounded-md text-sm font-medium transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 lg:after:absolute lg:after:left-0 lg:after:bottom-0 lg:after:w-0 lg:after:h-0.5 lg:after:bg-blue-600 lg:after:transition-all lg:after:duration-300 lg:hover:after:w-full text-justify"
+                    class="relative text-gray-700 dark:text-gray-200 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
                     >About Us</a
                   >
                 </li>
                 <li class="relative group">
                   <button
-                    class="flex items-center lg:relative text-gray-700 dark:text-gray-200 px-3 py-2 rounded-md text-sm font-medium font-go-peru-now transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 focus:outline-none lg:after:absolute lg:after:left-0 lg:after:bottom-0 lg:after:w-0 lg:after:h-0.5 lg:after:bg-blue-600 lg:after:transition-all lg:after:duration-300 lg:group-hover:after:w-full text-justify"
+                    class="flex items-center relative text-gray-700 dark:text-gray-200 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 focus:outline-none after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 group-hover:after:w-full"
                     aria-haspopup="true"
                     aria-expanded="false"
                   >
                     Our Tours
                     <svg
-                      class="w-4 h-4 ml-1"
+                      class="w-4 h-4 ml-1 transition-transform duration-300 group-hover:rotate-180"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -100,79 +101,155 @@
                       />
                     </svg>
                   </button>
-                  <ul
-                    class="absolute right-0 z-10 invisible w-64 mt-2 transition-all duration-300 rounded-md shadow-lg opacity-0 bg-blue-50 dark:bg-blue-900 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 font-go-peru-now"
+                  <!-- Timeline Dropdown -->
+                  <div
+                    class="absolute right-0 z-10 invisible w-80 mt-2 transition-all duration-300 rounded-lg shadow-xl opacity-0 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 overflow-hidden"
                   >
-                    <li>
-                      <a
-                        href="/components/our-tours/3-hours/3-hours.html"
-                        class="block px-4 py-2 text-sm text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 font-go-peru-now hover:bg-blue-100 dark:hover:bg-blue-700 hover:scale-105"
-                        >3-Hour Ride | express Horseback Tour in Cusco</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        href="/components/our-tours/4-hours/4-hours.html"
-                        class="block px-4 py-2 text-sm text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 font-go-peru-now hover:bg-blue-100 dark:hover:bg-blue-700 hover:scale-105"
-                        >4-Hour Ride | Cultural Horseback Experience in Cusco</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        href="/components/our-tours/half-day/half-day.html"
-                        class="block px-4 py-2 text-sm text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 font-go-peru-now hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                        >Half-Day Ride | Panoramic Horseback Tour in Cusco</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        href="/components/our-tours/apu-katunki/apu-katunki.html"
-                        class="block px-4 py-2 text-sm text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 font-go-peru-now hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                        >Apu Katunki | Sacred Mountain Horseback Adventure</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        href="/components/our-tours/yanaqocha-qeullaqocha/yanaqocha-qeullaqocha.html"
-                        class="block px-4 py-2 text-sm text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 font-go-peru-now hover:bg-blue-100 dark:hover:bg-blue-700 hover:scale-105"
-                        >Yanaqocha & Qeullaqocha | Lakes and Llamas Cultural
-                        Ride</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        href="/components/our-tours/huchuy-qosqo/huchuy-qosqo.html"
-                        class="block px-4 py-2 text-sm text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 font-go-peru-now hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                        >Huchuy Qosqo | Full Inca Horseback Expedition</a
-                      >
-                    </li>
-                  </ul>
+                    <div class="relative py-4">
+                      <!-- Timeline line -->
+                      <div
+                        class="absolute left-4 top-0 bottom-0 w-0.5 bg-blue-200 dark:bg-blue-700"
+                      ></div>
+
+                      <!-- Timeline items -->
+                      <div class="space-y-1">
+                        <a
+                          href="/components/our-tours/3-hours/3-hours.html"
+                          class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                        >
+                          <div
+                            class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                          ></div>
+                          <div class="ml-2">
+                            <p
+                              class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                            >
+                              3-Hour Ride
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">
+                              Express Horseback Tour in Cusco
+                            </p>
+                          </div>
+                        </a>
+                        <a
+                          href="/components/our-tours/4-hours/4-hours.html"
+                          class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                        >
+                          <div
+                            class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                          ></div>
+                          <div class="ml-2">
+                            <p
+                              class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                            >
+                              4-Hour Ride
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">
+                              Cultural Horseback Experience in Cusco
+                            </p>
+                          </div>
+                        </a>
+                        <a
+                          href="/components/our-tours/half-day/half-day.html"
+                          class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                        >
+                          <div
+                            class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                          ></div>
+                          <div class="ml-2">
+                            <p
+                              class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                            >
+                              Half-Day Ride
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">
+                              Panoramic Horseback Tour in Cusco
+                            </p>
+                          </div>
+                        </a>
+                        <a
+                          href="/components/our-tours/apu-katunki/apu-katunki.html"
+                          class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                        >
+                          <div
+                            class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                          ></div>
+                          <div class="ml-2">
+                            <p
+                              class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                            >
+                              Apu Katunki
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">
+                              Sacred Mountain Horseback Adventure
+                            </p>
+                          </div>
+                        </a>
+                        <a
+                          href="/components/our-tours/yanaqocha-qeullaqocha/yanaqocha-qeullaqocha.html"
+                          class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                        >
+                          <div
+                            class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                          ></div>
+                          <div class="ml-2">
+                            <p
+                              class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                            >
+                              Yanaqocha & Qeullaqocha
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">
+                              Lakes and Llamas Cultural Ride
+                            </p>
+                          </div>
+                        </a>
+                        <a
+                          href="/components/our-tours/huchuy-qosqo/huchuy-qosqo.html"
+                          class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                        >
+                          <div
+                            class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                          ></div>
+                          <div class="ml-2">
+                            <p
+                              class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                            >
+                              Huchuy Qosqo
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">
+                              Full Inca Horseback Expedition
+                            </p>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
                 </li>
                 <li>
                   <a
                     href="/components/special-offers/special-offers.html"
-                    class="lg:relative text-gray-700 dark:text-gray-200 px-3 py-2 text-sm font-medium transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 lg:after:absolute lg:after:left-0 lg:after:bottom-0 lg:after:w-0 lg:after:h-0.5 lg:after:bg-blue-600 lg:after:transition-all lg:after:duration-300 lg:hover:after:w-full text-justify"
+                    class="relative text-gray-700 dark:text-gray-200 px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
                     >Special Offers</a
                   >
                 </li>
                 <li>
                   <a
                     href="/components/book-now/book-now.html"
-                    class="relative text-gray-700 dark:text-gray-200 px-3 py-2 text-sm font-medium font-go-peru-now transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-justify"
+                    class="relative text-gray-700 dark:text-gray-200 px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
                     >Book Now</a
                   >
                 </li>
                 <li>
                   <a
                     href="/components/faq/faq.html"
-                    class="relative text-gray-700 dark:text-gray-200 px-3 py-2 text-sm font-medium transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-justify"
+                    class="relative text-gray-700 dark:text-gray-200 px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
                     >FAQ</a
                   >
                 </li>
                 <li>
                   <a
                     href="/components/work-with-us/work-with-us.html"
-                    class="relative text-gray-700 dark:text-gray-200 px-3 py-2 text-sm font-medium transition duration-300 ease-in-out hover:scale-110 hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-justify"
+                    class="relative text-gray-700 dark:text-gray-200 px-4 py-2 text-sm font-medium transition-all duration-300 ease-in-out hover:text-blue-600 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
                     >Work With Us</a
                   >
                 </li>
@@ -182,10 +259,11 @@
             <div class="flex items-center lg:hidden">
               <button
                 type="button"
-                class="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
+                class="inline-flex items-center justify-center p-2 text-gray-700 rounded-md dark:text-gray-200 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900 focus:outline-none transition-colors duration-300"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
-                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+                aria-label="Open mobile menu"
+                id="mobile-menu-button"
               >
                 <svg
                   class="w-6 h-6"
@@ -211,30 +289,27 @@
           class="hidden bg-white shadow-lg lg:hidden dark:bg-gray-900"
           id="mobile-menu"
         >
-          <ul class="px-2 pt-2 pb-3 space-y-1 font-go-peru-now">
-            <li>
-              <a
-                href="/"
-                class="block px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 font-go-peru-now hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600"
-                >Home</a
-              >
-            </li>
-            <li>
-              <a
-                href="/components/about-us/about-us.html"
-                class="block px-3 py-2 text-sm font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600"
-                >About Us</a
-              >
-            </li>
-            <li class="relative">
+          <div class="px-4 pt-2 pb-4 space-y-1">
+            <a
+              href="/"
+              class="block px-3 py-3 text-base font-medium text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
+              >Home</a
+            >
+            <a
+              href="/components/about-us/about-us.html"
+              class="block px-3 py-3 text-base font-medium text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
+              >About Us</a
+            >
+            <div class="relative">
               <button
                 type="button"
-                onclick="document.getElementById('mobile-tours-dropdown').classList.toggle('hidden')"
-                class="block w-full px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 font-go-peru-now"
+                id="mobile-tours-button"
+                class="flex items-center justify-between w-full px-3 py-3 text-base font-medium text-left text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
               >
                 Our Tours
                 <svg
-                  class="inline w-4 h-4 ml-1"
+                  class="w-4 h-4 transition-transform duration-300"
+                  id="mobile-tours-arrow"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -247,85 +322,156 @@
                   />
                 </svg>
               </button>
-              <ul
+              <!-- Mobile Timeline Dropdown -->
+              <div
                 id="mobile-tours-dropdown"
-                class="hidden mt-2 rounded-md shadow-lg bg-blue-50 dark:bg-blue-900 font-go-peru-now"
+                class="hidden mt-2 ml-4 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 overflow-hidden"
               >
-                <li>
-                  <a
-                    href="/components/our-tours/3-hours/3-hours.html"
-                    class="block px-4 py-2 text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 hover:bg-blue-100 dark:hover:bg-blue-700 hover:scale-105"
-                    >3-Hour Ride | express Horseback Tour in Cusco</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/components/our-tours/4-hours/4-hours.html"
-                    class="block px-4 py-2 text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                    >4-Hour Ride | Cultural Horseback Experience in Cusco</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/components/our-tours/half-day/half-day.html"
-                    class="block px-4 py-2 text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                    >Half-Day Ride | Panoramic Horseback Tour in Cusco</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/components/our-tours/apu-katunki/apu-katunki.html"
-                    class="block px-4 py-2 text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                    >Apu Katunki | Sacred Mountain Horseback Adventure</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/components/our-tours/yanaqocha-qeullaqocha/yanaqocha-qeullaqocha.html"
-                    class="block px-4 py-2 text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                    >Yanaqocha & Qeullaqocha | Lakes and Llamas Cultural Ride</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/components/our-tours/huchuy-qosqo/huchuy-qosqo.html"
-                    class="block px-4 py-2 text-justify text-gray-700 transition duration-300 ease-in-out dark:text-gray-200 hover:bg-blue-200 dark:hover:bg-blue-800 hover:scale-105"
-                    >Huchuy Qosqo | Full Inca Horseback Expedition</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a
-                href="/components/special-offers/special-offers.html"
-                class="block px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600"
-                >Special Offers</a
-              >
-            </li>
-            <li>
-              <a
-                href="/components/book-now/book-now.html"
-                class="block px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600"
-                >Book Now</a
-              >
-            </li>
-            <li>
-              <a
-                href="/components/faq/faq.html"
-                class="block px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600"
-                >FAQ</a
-              >
-            </li>
-            <li>
-              <a
-                href="/components/work-with-us/work-with-us.html"
-                class="block px-3 py-2 text-base font-medium text-justify text-gray-700 transition duration-300 ease-in-out rounded-md dark:text-gray-200 hover:scale-105 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600"
-                >Work With Us</a
-              >
-            </li>
-          </ul>
+                <div class="relative py-2">
+                  <!-- Timeline line -->
+                  <div
+                    class="absolute left-4 top-0 bottom-0 w-0.5 bg-blue-200 dark:bg-blue-700"
+                  ></div>
+
+                  <!-- Timeline items -->
+                  <div class="space-y-1">
+                    <a
+                      href="/components/our-tours/3-hours/3-hours.html"
+                      class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                    >
+                      <div
+                        class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                      ></div>
+                      <div class="ml-2">
+                        <p
+                          class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                        >
+                          3-Hour Ride
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          Express Horseback Tour in Cusco
+                        </p>
+                      </div>
+                    </a>
+                    <a
+                      href="/components/our-tours/4-hours/4-hours.html"
+                      class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                    >
+                      <div
+                        class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                      ></div>
+                      <div class="ml-2">
+                        <p
+                          class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                        >
+                          4-Hour Ride
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          Cultural Horseback Experience in Cusco
+                        </p>
+                      </div>
+                    </a>
+                    <a
+                      href="/components/our-tours/half-day/half-day.html"
+                      class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                    >
+                      <div
+                        class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                      ></div>
+                      <div class="ml-2">
+                        <p
+                          class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                        >
+                          Half-Day Ride
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          Panoramic Horseback Tour in Cusco
+                        </p>
+                      </div>
+                    </a>
+                    <a
+                      href="/components/our-tours/apu-katunki/apu-katunki.html"
+                      class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                    >
+                      <div
+                        class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                      ></div>
+                      <div class="ml-2">
+                        <p
+                          class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                        >
+                          Apu Katunki
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          Sacred Mountain Horseback Adventure
+                        </p>
+                      </div>
+                    </a>
+                    <a
+                      href="/components/our-tours/yanaqocha-qeullaqocha/yanaqocha-qeullaqocha.html"
+                      class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                    >
+                      <div
+                        class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                      ></div>
+                      <div class="ml-2">
+                        <p
+                          class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                        >
+                          Yanaqocha & Qeullaqocha
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          Lakes and Llamas Cultural Ride
+                        </p>
+                      </div>
+                    </a>
+                    <a
+                      href="/components/our-tours/huchuy-qosqo/huchuy-qosqo.html"
+                      class="relative flex items-start px-6 py-3 transition-all duration-300 hover:bg-blue-100 dark:hover:bg-blue-800 group/timeline"
+                    >
+                      <div
+                        class="absolute left-3.5 w-2 h-2 rounded-full bg-blue-500 mt-1.5"
+                      ></div>
+                      <div class="ml-2">
+                        <p
+                          class="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover/timeline:text-blue-600"
+                        >
+                          Huchuy Qosqo
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          Full Inca Horseback Expedition
+                        </p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a
+              href="/components/special-offers/special-offers.html"
+              class="block px-3 py-3 text-base font-medium text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
+              >Special Offers</a
+            >
+            <a
+              href="/components/book-now/book-now.html"
+              class="block px-3 py-3 text-base font-medium text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
+              >Book Now</a
+            >
+            <a
+              href="/components/faq/faq.html"
+              class="block px-3 py-3 text-base font-medium text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
+              >FAQ</a
+            >
+            <a
+              href="/components/work-with-us/work-with-us.html"
+              class="block px-3 py-3 text-base font-medium text-gray-700 transition-all duration-300 rounded-md dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900 hover:text-blue-600"
+              >Work With Us</a
+            >
+          </div>
         </div>
       </nav>
+      <!-- end of navbar -->
+      <!-- end of navbar -->
       <!-- end of navbar -->
     </header>
     <!-- end of header -->
