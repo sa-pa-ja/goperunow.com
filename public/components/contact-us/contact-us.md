@@ -446,6 +446,3 @@ Whether you're wondering **what to do peru** has hidden from typical tourists, s
 ---
 
 **Local Experts | Personalized Service | Authentic Experiences | 24/7 Support**
-
-
-things to do in peru, things to do in peru south america, things to do peru, peru tourist, things to see and do in peru, attractions peru, peru tourism and attractions, peru tourist attractions, peru tourist places, tourism and attractions in peru, tourist destination in peru, tourist places in peru, peru travel destinations, places to visit in peru, places to visit in peru south america, travel destinations peru, places to go in peru, places of peru, great places to visit in peru, place to visit peru, things to do in peru, things to do in peru south america, things to see and do in peru, what to do in peru, what to do peru, what to see and do in peru, peru things to do, hop peru, peru hop, things to do in cusco, things to do in peru cusco, cusco attractions, things to do in cusco city peru, cusco things to see, things to do in cusco city, things to do in cusco town, must do cusco, marriott cusco, cusco peru marriott, marriott peru cusco, palacio del inka a luxury collection hotel, palacio del inka luxury collection hotel in cusco
