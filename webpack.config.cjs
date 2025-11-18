@@ -393,4 +393,13 @@ module.exports = {
   },
 
   devtool: "source-map",
+
+  // ...existing code...
+  performance: {
+    hints: false, // Disable warnings
+    // OR set higher limits:
+    // maxEntrypointSize: 512000,
+    // maxAssetSize: 512000
+  },
+  // ...existing code...
 };
