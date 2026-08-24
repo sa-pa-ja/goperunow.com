@@ -81,6 +81,18 @@ class ApiService {
   }
 
   /**
+   * Create a booking paid by card. `bookingData` must include a Culqi
+   * token (produced client-side by Culqi Checkout) plus `amount` and
+   * `currency_code` — never raw card details.
+   */
+  async createBookingWithPayment(bookingData) {
+    return this.request("/api/book-with-payment", {
+      method: "POST",
+      body: JSON.stringify(bookingData),
+    });
+  }
+
+  /**
    * Get tours
    */
   async getTours() {

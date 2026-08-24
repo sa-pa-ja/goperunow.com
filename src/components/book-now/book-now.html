@@ -42,6 +42,11 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/css/intlTelInput.css"
     />
+    <!-- Culqi.js: lets the card fields below live directly on this page.
+         When submitted, Culqi.createToken() sends them straight to Culqi
+         over TLS and hands back a one-time token — the card number and CVV
+         are never sent to, or stored on, our own servers. -->
+    <script src="https://checkout.culqi.com/js/v4"></script>
   </head>
   <body>
     <!-- beginning of header -->
@@ -941,6 +946,118 @@
                   ></textarea>
                 </div>
 
+                <!-- Payment: Card Details -->
+                <div>
+                  <h3
+                    class="flex items-center mb-4 text-xl font-semibold text-stone-900"
+                  >
+                    <svg
+                      class="w-5 h-5 mr-2 text-stone-500"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                      />
+                    </svg>
+                    Datos de tu Tarjeta
+                  </h3>
+
+                  <div>
+                    <label
+                      for="card-number"
+                      class="block mb-2 font-medium text-stone-700"
+                      >Número de Tarjeta</label
+                    >
+                    <input
+                      type="text"
+                      id="card-number"
+                      inputmode="numeric"
+                      autocomplete="cc-number"
+                      placeholder="1234 5678 9012 3456"
+                      maxlength="19"
+                      required
+                      class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-4 mt-6">
+                    <div>
+                      <label
+                        for="card-exp-month"
+                        class="block mb-2 font-medium text-stone-700"
+                        >Mes</label
+                      >
+                      <select
+                        id="card-exp-month"
+                        required
+                        class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      >
+                        <option value="" disabled selected>MM</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        for="card-exp-year"
+                        class="block mb-2 font-medium text-stone-700"
+                        >Año</label
+                      >
+                      <select
+                        id="card-exp-year"
+                        required
+                        class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      >
+                        <option value="" disabled selected>AAAA</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        for="card-cvv"
+                        class="block mb-2 font-medium text-stone-700"
+                        >CVV</label
+                      >
+                      <input
+                        type="text"
+                        id="card-cvv"
+                        inputmode="numeric"
+                        autocomplete="cc-csc"
+                        placeholder="123"
+                        maxlength="4"
+                        required
+                        class="w-full p-3 border rounded-lg border-stone-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                      />
+                    </div>
+                  </div>
+
+                  <p
+                    class="flex items-start mt-3 text-xs text-stone-500 gap-1.5"
+                  >
+                    <svg
+                      class="w-4 h-4 mt-0.5 flex-shrink-0 text-stone-400"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                      />
+                    </svg>
+                    Tu tarjeta se envía cifrada directamente a
+                    <span class="font-semibold text-stone-700">Culqi</span>.
+                    Go Peru Now nunca ve ni almacena el número completo de tu
+                    tarjeta ni el CVV.
+                  </p>
+                </div>
+
                 <!-- Success/Error Message Container -->
                 <div
                   id="form-message"
@@ -955,7 +1072,23 @@
                     id="submit-btn"
                     class="w-full px-6 py-4 text-lg font-bold text-white transition-colors duration-300 rounded-lg bg-amber-800 hover:bg-amber-900 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <span id="btn-text">Reserva tu Aventura</span>
+                    <span id="btn-text">
+                      <svg
+                        class="w-5 h-5 mr-2 -mt-1 inline"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                        />
+                      </svg>
+                      Pagar y Reservar
+                    </span>
                     <span id="btn-loading" style="display: none">
                       <svg
                         class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline"
@@ -977,14 +1110,102 @@
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         ></path>
                       </svg>
-                      Enviando...
+                      Procesando...
                     </span>
                   </button>
                   <p class="mt-4 text-sm text-center text-stone-500">
-                    No se requiere pago ahora. Confirmaremos tu reserva y te
-                    enviaremos los detalles de pago dentro de las próximas 24
-                    horas.
+                    Pago 100% seguro procesado por
+                    <span class="font-semibold text-stone-700">Culqi</span>.
+                    Nunca almacenamos los datos de tu tarjeta en nuestros
+                    servidores.
                   </p>
+                  <div
+                    class="flex items-center justify-center gap-2 mt-3 text-xs font-semibold tracking-wide text-stone-400"
+                  >
+                    <span>ACEPTAMOS</span>
+
+                    <!-- Visa -->
+                    <svg
+                      viewBox="0 0 38 24"
+                      class="h-6 w-auto rounded border border-stone-200"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label="Visa"
+                    >
+                      <rect width="38" height="24" rx="4" fill="#1434CB" />
+                      <text
+                        x="19"
+                        y="16.5"
+                        font-family="Arial, Helvetica, sans-serif"
+                        font-style="italic"
+                        font-weight="bold"
+                        font-size="10"
+                        fill="#ffffff"
+                        text-anchor="middle"
+                      >
+                        VISA
+                      </text>
+                    </svg>
+
+                    <!-- Mastercard -->
+                    <svg
+                      viewBox="0 0 38 24"
+                      class="h-6 w-auto rounded border border-stone-200"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label="Mastercard"
+                    >
+                      <rect width="38" height="24" rx="4" fill="#ffffff" />
+                      <circle cx="15" cy="12" r="7" fill="#EB001B" />
+                      <circle cx="23" cy="12" r="7" fill="#F79E1B" />
+                      <path
+                        d="M19 6.5a7 7 0 010 11 7 7 0 010-11z"
+                        fill="#FF5F00"
+                      />
+                    </svg>
+
+                    <!-- American Express -->
+                    <svg
+                      viewBox="0 0 38 24"
+                      class="h-6 w-auto rounded border border-stone-200"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label="American Express"
+                    >
+                      <rect width="38" height="24" rx="4" fill="#2E77BC" />
+                      <text
+                        x="19"
+                        y="15.5"
+                        font-family="Arial, Helvetica, sans-serif"
+                        font-weight="bold"
+                        font-size="7.5"
+                        fill="#ffffff"
+                        text-anchor="middle"
+                      >
+                        AMEX
+                      </text>
+                    </svg>
+
+                    <!-- Diners Club -->
+                    <svg
+                      viewBox="0 0 38 24"
+                      class="h-6 w-auto rounded border border-stone-200"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label="Diners Club"
+                    >
+                      <rect width="38" height="24" rx="4" fill="#ffffff" />
+                      <circle cx="19" cy="12" r="8" fill="#0165AE" />
+                      <rect
+                        x="17.5"
+                        y="5"
+                        width="3"
+                        height="14"
+                        rx="1.5"
+                        fill="#ffffff"
+                      />
+                    </svg>
+                  </div>
                 </div>
               </form>
             </div>
@@ -1164,17 +1385,18 @@
                 >
                   <path
                     fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    d="M10 1a5 5 0 00-5 5v1H4a1 1 0 00-1 1v9a1 1 0 001 1h12a1 1 0 001-1V8a1 1 0 00-1-1h-1V6a5 5 0 00-5-5zm3 6V6a3 3 0 10-6 0v1h6zm-3 4a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1z"
                     clip-rule="evenodd"
                   />
                 </svg>
               </div>
               <h3 class="mb-3 text-xl font-semibold text-amber-700">
-                Sin Pago por Adelantado
+                Pago 100% Seguro
               </h3>
               <p class="text-stone-600">
-                Reserva tu aventura sin necesidad de pagar ahora.
-                Confirmaremos los detalles antes de cualquier pago.
+                Tu tarjeta se procesa mediante Culqi con cifrado de nivel
+                bancario. Nosotros nunca vemos ni almacenamos los datos de
+                tu tarjeta.
               </p>
             </div>
 

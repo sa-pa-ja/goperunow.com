@@ -6,3 +6,4 @@ email-validator
 sqlalchemy
 databases
 python-multipart
+httpx

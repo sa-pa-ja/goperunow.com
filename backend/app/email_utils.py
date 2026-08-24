@@ -20,6 +20,16 @@ def send_booking_email(data: dict):
     msg['From'] = username
     msg['To'] = admin_email
 
+    payment_section = ""
+    if data.get("charge_id"):
+        payment_section = f"""
+    💳 PAYMENT:
+    -----------
+    ✅ Status: Paid via Culqi
+    🧾 Charge ID: {data['charge_id']}
+    💵 Amount charged: {data.get('amount_charged', 'N/A')}
+    """
+
     email_body = f"""
     🎯 NEW BOOKING REQUEST
 
@@ -39,7 +49,7 @@ def send_booking_email(data: dict):
     💬 SPECIAL REQUESTS OR REQUIREMENTS:
     ------------------------------------
     {data['message'] or 'No special requests provided'}
-
+    {payment_section}
     ---
     🕒 Sent: {data.get('timestamp', 'Now')}
     """

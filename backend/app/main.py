@@ -6,8 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 import os
 import logging
-from app.schemas import BookingRequest, ContactRequest
+import httpx
+from app.schemas import BookingRequest, ContactRequest, PaymentBookingRequest
 from app.email_utils import send_booking_email, send_contact_email
+from app.core.config import settings
 
 # Logging
 logging.basicConfig(level=logging.INFO)
@@ -49,6 +51,83 @@ async def book(booking: BookingRequest):
             {"success": False, "message": f"Error processing booking: {str(e)}"},
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+@app.post("/api/book-with-payment", status_code=status.HTTP_200_OK)
+async def book_with_payment(payload: PaymentBookingRequest):
+    """
+    Charges the guest's card via Culqi using the one-time token the browser
+    already produced (the raw card number/CVV never reach this server), then
+    confirms the booking by email. Card data itself is out of our PCI scope —
+    only the Culqi secret key (server-side only) and the resulting token/charge
+    id are ever handled here.
+    """
+    if not settings.culqi_secret_key:
+        logger.error("CULQI_SECRET_KEY is not configured; cannot process payment")
+        return JSONResponse(
+            {
+                "success": False,
+                "message": "Payment processing isn't set up yet. Please contact us directly to complete your booking.",
+            },
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
+
+    charge_payload = {
+        "amount": round(payload.amount * 100),  # Culqi expects the amount in cents
+        "currency_code": payload.currency_code,
+        "email": payload.email,
+        "source_id": payload.culqi_token,
+        "description": f"Go Peru Now - {payload.tour.split('|')[0].strip()}",
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            culqi_response = await client.post(
+                "https://api.culqi.com/v2/charges",
+                json=charge_payload,
+                headers={"Authorization": f"Bearer {settings.culqi_secret_key}"},
+            )
+        charge = culqi_response.json()
+
+        if culqi_response.status_code >= 400:
+            logger.warning(f"Culqi charge declined: {charge}")
+            return JSONResponse(
+                {
+                    "success": False,
+                    "message": charge.get("user_message")
+                    or "The payment was declined. Please check your card details and try again.",
+                },
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+            )
+    except httpx.HTTPError as e:
+        logger.error(f"Error contacting Culqi: {str(e)}")
+        return JSONResponse(
+            {
+                "success": False,
+                "message": "We couldn't reach the payment processor. Please try again shortly.",
+            },
+            status_code=status.HTTP_502_BAD_GATEWAY,
+        )
+
+    booking_data = payload.dict(exclude={"culqi_token", "amount", "currency_code"})
+    booking_data["charge_id"] = charge.get("id")
+    booking_data["amount_charged"] = f"{payload.amount:.2f} {payload.currency_code}"
+
+    try:
+        send_booking_email(booking_data)
+    except Exception as e:
+        # The charge already succeeded — never tell the guest payment failed at this point.
+        logger.error(f"Payment succeeded but booking email failed: {str(e)}")
+        return {
+            "success": True,
+            "message": "Payment received! We had trouble sending the confirmation email, but our team has been notified and will reach out shortly.",
+            "booking_id": charge.get("id"),
+        }
+
+    return {
+        "success": True,
+        "message": "Payment received and booking confirmed! Check your email for details.",
+        "booking_id": charge.get("id"),
+    }
 
 @app.post("/api/contact", status_code=status.HTTP_200_OK)
 async def contact(contact: ContactRequest):
