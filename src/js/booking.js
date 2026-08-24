@@ -21,12 +21,12 @@ class BookingManager {
       minDate: this.getTomorrowDate(),
       maxGuests: 20,
       tourPrices: {
-        "3-Hour Ride | express Horseback Tour in Cusco": 85.0,
-        "4-Hour Ride | Cultural Horseback Experience in Cusco": 120.0,
-        "Half-Day Ride | Panoramic Horseback Tour in Cusco": 160.0,
-        "Apu Katunki | Sacred Mountain Horseback Adventure": 220.0,
-        "Yanaqocha & Qeullaqocha | Lakes and Llamas Cultural Ride": 190.0,
-        "Huchuy Qosqo | Full Inca Horseback Expedition": 450.0,
+        "3-Hour Ride | express Horseback Tour in Cusco": 50.0,
+        "4-Hour Ride | Cultural Horseback Experience in Cusco": 65.0,
+        "Half-Day Ride | Panoramic Horseback Tour in Cusco": 75.0,
+        "Apu Katunki | Sacred Mountain Horseback Adventure": 85.0,
+        "Yanaqocha & Qeullaqocha | Lakes and Llamas Cultural Ride": 95.0,
+        "Huchuy Qosqo | Full Inca Horseback Expedition": 220.0,
       },
     };
   }
@@ -37,11 +37,28 @@ class BookingManager {
   init() {
     this.findElements();
     if (this.form) {
+      this.preselectTourFromQuery();
       this.setupEventListeners();
       this.setupFormValidation();
       this.setupPriceCalculation();
       this.setMinDate();
       console.log("BookingManager initialized successfully");
+    }
+  }
+
+  /**
+   * Pre-select a tour when arriving via a "Reserva Ahora" link
+   * (e.g. book-now.html?tour=tour_3h) so guests land with their
+   * chosen adventure already checked and priced.
+   */
+  preselectTourFromQuery() {
+    const tourId = new URLSearchParams(window.location.search).get("tour");
+    if (!tourId) return;
+
+    const tourInputs = this.form.querySelectorAll('input[name="tour"]');
+    const match = Array.from(tourInputs).find((input) => input.id === tourId);
+    if (match) {
+      match.checked = true;
     }
   }
 
