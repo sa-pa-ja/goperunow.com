@@ -6,9 +6,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 import os
 import logging
+import secrets
+from datetime import datetime, timezone
 import httpx
-from app.schemas import BookingRequest, ContactRequest, PaymentBookingRequest
-from app.email_utils import send_booking_email, send_contact_email
+from app.schemas import BookingRequest, ContactRequest, PaymentBookingRequest, ComplaintRequest
+from app.email_utils import (
+    send_booking_email,
+    send_contact_email,
+    send_complaint_email,
+    send_complaint_confirmation,
+)
 from app.core.config import settings
 
 # Logging
@@ -140,6 +147,40 @@ async def contact(contact: ContactRequest):
             {"success": False, "message": f"Error sending message: {str(e)}"},
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+@app.post("/api/complaint", status_code=status.HTTP_200_OK)
+async def complaint(payload: ComplaintRequest):
+    """Libro de Reclamaciones — receives a reclamo/queja and emails the admin
+    inbox plus a tracking-code confirmation to the consumer. There is no
+    persistent store here (matching the rest of this backend's fire-and-email
+    pattern), so the reference below is a tracking code for correspondence,
+    not a certified INDECOPI correlative number — durable numbering would
+    need a database-backed counter.
+    """
+    reference = f"LR-{datetime.now(timezone.utc).strftime('%Y%m%d')}-{secrets.token_hex(3).upper()}"
+    data = payload.dict()
+    data["reference"] = reference
+    data["timestamp"] = datetime.now(timezone.utc).isoformat()
+
+    try:
+        send_complaint_email(data)
+    except Exception as e:
+        logger.error(f"Error in /complaint: {str(e)}")
+        return JSONResponse(
+            {"success": False, "message": f"Error al registrar tu solicitud: {str(e)}"},
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
+
+    try:
+        send_complaint_confirmation(data)
+    except Exception as e:
+        logger.warning(f"Complaint registered but confirmation email failed: {str(e)}")
+
+    return {
+        "success": True,
+        "message": "Tu solicitud ha sido registrada. Te responderemos dentro de 15 días hábiles.",
+        "reference": reference,
+    }
 
 @app.get("/api/health")
 async def health_check():

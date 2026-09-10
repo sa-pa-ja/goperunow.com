@@ -305,6 +305,24 @@ const pages = [
   },
 
   {
+    template: "./src/components/complaints-book/complaints-book.html",
+    filename: "components/complaints-book/complaints-book.html",
+    title:
+      "Libro de Reclamaciones – Go Peru Now | Reclamos y Quejas ante INDECOPI",
+    description:
+      "Registra tu reclamo o queja a través del Libro de Reclamaciones virtual de Go Peru Now. Formulario gratuito conforme a la normativa peruana de protección al consumidor, con respuesta en un plazo máximo de 15 días hábiles.",
+    keywords:
+      "libro de reclamaciones perú, libro de reclamaciones virtual, hoja de reclamación, reclamo indecopi, queja indecopi, libro de reclamaciones go peru now, protección al consumidor perú, reclamos turismo cusco",
+    canonical: "https://goperunow.com/complaints-book",
+    og_title: "Libro de Reclamaciones – Go Peru Now",
+    og_description:
+      "Registra tu reclamo o queja de forma gratuita. Te respondemos en un máximo de 15 días hábiles.",
+    // og_image: "assets/gpn-logo/logo-go-peru-now.png",
+    twitter_card: "summary_large_image",
+    twitter_site: "@goperunow",
+    schemaMarkup: `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Libro de Reclamaciones – Go Peru Now","description":"Formulario virtual de reclamos y quejas de Go Peru Now, conforme a la normativa peruana de protección al consumidor.","publisher":{"@type":"Organization","name":"Go Peru Now"}}</script>`,
+  },
+  {
     template: "./src/components/us/who-we-are.html",
     filename: "components/us/who-we-are.html",
     title: "Quiénes Somos – Go Peru Now",

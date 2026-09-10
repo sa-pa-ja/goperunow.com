@@ -11,6 +11,7 @@ import bookingManager from "./js/booking.js";
 
 // ...otros imports...
 import contactFormManager from "./js/contactForm.js";
+import complaintFormManager from "./js/complaintForm.js";
 
 import footerContactFormManager from "./js/footerContactForm.js";
 
@@ -129,6 +130,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ...otros inicializadores...
   contactFormManager.init();
+
+  // Libro de Reclamaciones (complaint/queja form)
+  complaintFormManager.init();
 
   // ...otros inicializadores...
   footerContactFormManager.init();
